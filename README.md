@@ -3,9 +3,7 @@
   <h1>Momai Furniture (મોમાઈ ફર્નિચર)</h1>
   <p><strong>Interior & Carpentry Specialist • Ahmedabad, Gujarat</strong></p>
   <p>
-    <a href="https://momaifurnichers.netlify.app/" target="_blank"><strong>🌐 Live Website (momaifurnichers.netlify.app)</strong></a>
-    &nbsp;•&nbsp;
-    <a href="https://momaifurnicher.netlify.app/" target="_blank"><strong>momaifurnicher.netlify.app</strong></a>
+    <a href="https://momaifurnichers.netlify.app/" target="_blank"><strong>🌐 Live Website: https://momaifurnichers.netlify.app/</strong></a>
   </p>
 
   [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/panchaldharmesh8123/MomaiFurniture)
