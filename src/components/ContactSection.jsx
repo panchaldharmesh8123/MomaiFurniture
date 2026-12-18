@@ -1,229 +1,254 @@
-import React, { useState } from "react";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Send,
-  Clock,
-  ExternalLink,
-} from "lucide-react";
+import React, { useState } from 'react';
+import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink } from 'lucide-react';
+import Reveal from './Reveal';
+import { businessInfo } from '../data/turnkeyData';
+import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
 
 export default function ContactSection({ t, lang }) {
   const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    workType: "Kitchen Platform (Tandem)",
-    message: "",
+    name: '',
+    phone: '',
+    homeType: '2 BHK Home (Full or Partial)',
+    tier: 'Labour Only (Client Provides Material)',
+    notes: '',
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const msg =
-      "Hello Hasmukhbhai (Momai Furniture) 🙏,\nName: " +
-      formData.name +
-      "\nPhone: " +
-      formData.phone +
-      "\nWork Type: " +
-      formData.workType +
-      "\nRequirements: " +
-      formData.message;
-    window.open(
-      "https://wa.me/919879661139?text=" + encodeURIComponent(msg),
-      "_blank",
+  const buildInquiryBody = () => {
+    return (
+      `Hello Hasmukhbhai (Momai Furniture),\n\n` +
+      `Name: ${formData.name || 'Not provided'}\n` +
+      `Phone: ${formData.phone || 'Not provided'}\n` +
+      `Scope / Property: ${formData.homeType}\n` +
+      `Work Model: ${formData.tier}\n` +
+      `Requirements: ${formData.notes || 'Furniture / Interior work inquiry'}`
     );
   };
 
+  const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+    window.open(
+      `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(buildInquiryBody())}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
+  const emailUrl = buildDirectEmailHref(
+    `Furniture & Interior Inquiry from ${formData.name || 'Website Visitor'} (${formData.homeType})`,
+    buildInquiryBody()
+  );
+  const mobileEmail = isMobileDevice();
+
   return (
-    <section id="contact" className="py-14 bg-white border-b border-slate-200">
+    <section id="contact" className="py-16 sm:py-24 bg-white border-t border-stone-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
-            <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Direct Connect</span>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-500 block mb-2.5">
+              {t.contact.eyebrow}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy-900 tracking-tight">
+              {t.contact.title}
+            </h2>
+            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+              {t.contact.subtitle}
+            </p>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
-            {t.contact.title}
-          </h2>
-          <p className="mt-2 text-slate-600 text-sm sm:text-base">
-            {t.contact.subtitle}
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4">
-            <h3 className="font-serif text-xl font-bold text-slate-900 border-b border-slate-200 pb-3">
-              Momai Furniture Workshop
-            </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto">
+          {/* Left Direct Contact Card */}
+          <Reveal className="lg:col-span-5 flex">
+            <div className="w-full bg-[#FAF8F5] rounded-3xl p-7 border border-stone-200 flex flex-col justify-between space-y-6">
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-navy-900 mb-1">
+                  {businessInfo.founder}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-6">
+                  {businessInfo.experience} • {businessInfo.teamSize}
+                </p>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-slate-900 block">
-                    Workshop Address:
-                  </span>
-                  <span className="text-slate-600">
-                    Chandlodia, Ahmedabad, Gujarat 382481, India
-                  </span>
-                  <a
-                    href="https://maps.google.com/?q=Chandlodia+Ahmedabad+Gujarat"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-600 hover:underline flex items-center gap-1 mt-1 font-semibold"
-                  >
-                    <span>Open in Maps</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
+                    <div>
+                      <span className="text-slate-500 text-xs block">Phone / WhatsApp</span>
+                      <a
+                        href={businessInfo.phoneHref}
+                        className="font-bold text-navy-900 hover:text-brand-600 transition-colors"
+                      >
+                        {businessInfo.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
+                    <div className="min-w-0">
+                      <span className="text-slate-500 text-xs block">Email</span>
+                      <a
+                        href={emailUrl}
+                        target={mobileEmail ? undefined : '_blank'}
+                        rel={mobileEmail ? undefined : 'noopener noreferrer'}
+                        className="font-semibold text-navy-900 hover:text-brand-600 transition-colors break-all"
+                      >
+                        {businessInfo.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
+                    <div>
+                      <span className="text-slate-500 text-xs block">Studio &amp; Service Area</span>
+                      <span className="text-navy-900 font-medium block">
+                        {lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}
+                      </span>
+                      <a
+                        href={businessInfo.googleBusinessUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline mt-1"
+                      >
+                        <span>View Google Business Profile</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
+                    <div>
+                      <span className="text-slate-500 text-xs block">Working Hours</span>
+                      <span className="text-navy-900 font-medium">
+                        {lang === 'gu' ? businessInfo.hoursGu : businessInfo.hoursEn}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-slate-900 block">
-                    Phone / WhatsApp:
-                  </span>
-                  <a
-                    href="tel:+919879661139"
-                    className="text-blue-700 font-bold text-sm block"
-                  >
-                    +91 98796 61139
-                  </a>
-                  <span className="text-[11px] text-slate-500">
-                    (Panchal Hasmukhbhai D.)
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-slate-900 block">Email:</span>
-                  <a
-                    href="mailto:hasmukhbhaipanchal221277@gmail.com"
-                    className="text-slate-600 hover:text-slate-900"
-                  >
-                    hasmukhbhaipanchal221277@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-slate-900 block">
-                    Working Hours:
-                  </span>
-                  <span className="text-slate-600">
-                    Monday - Sunday: 9:00 AM - 8:30 PM
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2">
               <a
-                href="https://wa.me/919879661139"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-xs shadow-sm transition-colors"
+                href={businessInfo.phoneHref}
+                className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-navy-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Chat on WhatsApp Directly</span>
+                <Phone className="w-4 h-4 text-brand-500" />
+                <span>{t.contact.callNow}</span>
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-soft">
-            <h3 className="font-serif text-xl font-bold text-slate-900 mb-1">
-              Request a Site Visit / Measurement
-            </h3>
-            <p className="text-xs text-slate-500 mb-5">
-              Fill details to send an instant pre-formatted WhatsApp message to
-              Hasmukhbhai.
-            </p>
+          {/* Right Inquiry Form: WhatsApp or Email */}
+          <Reveal delay={100} className="lg:col-span-7 flex">
+            <form
+              onSubmit={handleWhatsAppSubmit}
+              className="w-full bg-white rounded-3xl p-7 sm:p-8 border border-stone-200 shadow-soft space-y-4 flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                <h3 className="font-serif text-2xl font-bold text-navy-900">
+                  {t.contact.formTitle}
+                </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your Name"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                      {t.contact.nameLabel}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Rajesh Patel"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                      {t.contact.phoneLabel}
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="e.g. 98796 61139"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                    />
+                  </div>
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                      {t.contact.homeTypeLabel}
+                    </label>
+                    <select
+                      value={formData.homeType}
+                      onChange={(e) => setFormData({ ...formData, homeType: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                    >
+                      <option>2 BHK Home (Full or Partial)</option>
+                      <option>3 BHK Home (Full or Partial)</option>
+                      <option>1 BHK / Studio</option>
+                      <option>Bungalow / Villa</option>
+                      <option>Single Room / Kitchen / Wardrobe Only</option>
+                      <option>Office / Showroom</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                      {t.contact.tierLabel}
+                    </label>
+                    <select
+                      value={formData.tier}
+                      onChange={(e) => setFormData({ ...formData, tier: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                    >
+                      <option>Labour Only (Client Provides Material)</option>
+                      <option>With Material — Low Material Estimate</option>
+                      <option>With Material — High Material Estimate</option>
+                      <option>With Material — Premium Material Estimate</option>
+                      <option>Need Both Labour &amp; Material Estimate</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone Number *
+                  <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                    {t.contact.notesLabel}
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="Your Mobile Number"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500"
+                  <textarea
+                    rows="3"
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    placeholder="Area in Ahmedabad, possession date, rooms & trades needed..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Select Work Category
-                </label>
-                <select
-                  value={formData.workType}
-                  onChange={(e) =>
-                    setFormData({ ...formData, workType: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500"
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="submit"
+                  className="py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors"
                 >
-                  <option>Kitchen Platform (Tandem / Basket)</option>
-                  <option>Wardrobe Cabinet & Framing</option>
-                  <option>Double Bed with Hydraulic Storage</option>
-                  <option>TV Unit & Media Console</option>
-                  <option>Wall Paneling (Veneer / Laminate / PU)</option>
-                  <option>Main Door Safety Jali</option>
-                  <option>Sofa Frame & Handle Work</option>
-                  <option>Full 2BHK/3BHK Flat / Bungalow Carpentry</option>
-                </select>
-              </div>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{t.contact.sendWhatsapp}</span>
+                </button>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Notes / Scope Description
-                </label>
-                <textarea
-                  rows="3"
-                  placeholder="Describe your requirements (flat location in Ahmedabad, sizes, timeline)..."
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 focus:ring-2 focus:ring-blue-500 resize-none"
-                ></textarea>
+                <a
+                  href={emailUrl}
+                  target={mobileEmail ? undefined : '_blank'}
+                  rel={mobileEmail ? undefined : 'noopener noreferrer'}
+                  className="py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-950 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{t.contact.sendEmail}</span>
+                </a>
               </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-soft flex items-center justify-center gap-2 cursor-pointer transition-colors"
-              >
-                <Send className="w-4 h-4" />
-                <span>Send WhatsApp Inquiry</span>
-              </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,206 +1,178 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Phone, MessageCircle, ChevronLeft, ChevronRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Star, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { businessInfo, heroSlides } from '../data/turnkeyData';
+import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
 
 export default function Hero({ t, lang }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const backgroundSlides = [
-    {
-      image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&auto=format&fit=crop&q=85",
-      badge: lang === 'gu' ? "સાગવાન મંદિર સ્પેશિયાલિસ્ટ" : "Solid Teak Mandir Specialist",
-    },
-    {
-      image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&auto=format&fit=crop&q=85",
-      badge: lang === 'gu' ? "મોડ્યુલર કિચન પ્લેટફોર્મ" : "Modular Kitchen Platform",
-    },
-    {
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600&auto=format&fit=crop&q=85",
-      badge: lang === 'gu' ? "હાઇડ્રોલિક બેડ અને વોર્ડરોબ" : "Hydraulic Beds & Wardrobes",
-    },
-    {
-      image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&auto=format&fit=crop&q=85",
-      badge: lang === 'gu' ? "લક્ઝરી સોફા અને લિવિંગ રૂમ" : "Luxury Living Room Sofas",
-    }
-  ];
-
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % backgroundSlides.length);
-    }, 6000);
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5200);
     return () => clearInterval(timer);
-  }, [backgroundSlides.length]);
+  }, []);
 
-  const slideData = t.hero.slides[currentSlide] || t.hero.slides[0];
+  const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
+    'Hello Hasmukhbhai (Momai Furniture), I would like to request a quote for furniture / interior work at my home (With Material or Labour-Only).'
+  )}`;
+
+  const emailUrl = buildDirectEmailHref(
+    'Furniture & Interior Work Inquiry — Momai Furniture',
+    'Hello Momai Furniture Team,\n\nI would like to inquire about home interior / carpentry work (Turnkey With Material or Labour-Only: Furniture / POP Ceiling / Electrical / Plumbing / Aluminium & PVC).\n\nProperty / Work Needed:\nLocation in Ahmedabad:\nPhone Number:'
+  );
+  const mobileEmail = isMobileDevice();
 
   return (
-    <section id="home" className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-slate-900">
-      
-      {/* Background Image Carousel with Smooth Transitions */}
-      {backgroundSlides.map((slide, idx) => (
-        <div
-          key={idx}
-          className={'absolute inset-0 transition-all duration-1000 ease-in-out ' + (
-            currentSlide === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
-          )}
-        >
-          <img
-            src={slide.image}
-            alt={slide.badge}
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Light-friendly Gradient Overlay for maximum readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
-        </div>
-      ))}
+    <section
+      id="home"
+      className="relative bg-[#FAF8F5] pt-10 pb-14 sm:pt-14 sm:pb-20 overflow-hidden"
+    >
+      {/* Soft architectural warmth glow */}
+      <div className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-brand-200/35 blur-3xl" />
 
-      {/* Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Left Text Box */}
-          <div className="lg:col-span-8 text-left space-y-6">
-            
-            {/* Category Tag Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-slate-900 text-xs sm:text-sm font-bold shadow-md border border-slate-100">
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-600 animate-pulse"></span>
-              <span>{slideData.tag}</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-brand-700 font-semibold">{t.hero.badge}</span>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-6 space-y-6 animate-fade-slide-up">
+            {/* Google Business Verified Trust Pill */}
+            <a
+              href={businessInfo.googleBusinessUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-stone-200 shadow-soft text-xs font-medium text-navy-900 hover:border-brand-300 transition-colors"
+            >
+              <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-50 text-blue-600 font-bold text-[10px]">
+                G
+              </span>
+              <span className="flex items-center gap-1">
+                <span>{t.hero.googleBadge}</span>
+                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 inline" />
+              </span>
+            </a>
 
-            {/* Dynamic Headline */}
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.16]">
-              {slideData.title}
+            {/* Editorial Headline */}
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-navy-900 tracking-tight leading-[1.13]">
+              {t.hero.headline}
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-slate-200 text-sm sm:text-lg leading-relaxed max-w-2xl font-normal drop-shadow-sm">
-              {slideData.subtitle}
+            {/* Clear Business Motive Subheadline */}
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              {t.hero.subheadline}
             </p>
 
-            {/* Quality Checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs sm:text-sm text-slate-100 font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>૧૦+ અનુભવી કારીગરોની ટીમ</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>2D / 3D પ્લાન મુજબ પરફેક્ટ કામ</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>સાઇટ પર જઈને ફાઇન ફિનિશિંગ</span>
-              </div>
-            </div>
-
-            {/* CTA Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-3">
+            {/* Primary Inquiry Buttons: WhatsApp, Call, Email */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#work"
-                className="px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm sm:text-base rounded-xl shadow-lg flex items-center gap-2 transition-all group cursor-pointer"
-              >
-                <span>{t.hero.exploreWorkBtn}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-
-              <a
-                href="#estimator"
-                className="px-5 py-3.5 bg-white/90 hover:bg-white text-slate-900 font-bold text-sm sm:text-base rounded-xl shadow-md border border-white/40 backdrop-blur-sm transition-all cursor-pointer"
-              >
-                <span>{t.hero.quoteBtn}</span>
-              </a>
-
-              <a
-                href="https://wa.me/919879661139?text=Hello%20Hasmukhbhai%20(Momai%20Furniture)%F0%9F%99%8F%2C%20I%20am%20interested%20in%20custom%20furniture."
+                href={whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="px-4 py-3 text-emerald-400 hover:text-emerald-300 font-bold text-sm flex items-center gap-1.5 underline-offset-4 hover:underline"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>{t.hero.whatsappBtn} ↗</span>
+                <span>{t.hero.ctaWhatsapp}</span>
+              </a>
+
+              <a
+                href={businessInfo.phoneHref}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-stone-100 text-navy-900 border border-stone-300 text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all"
+              >
+                <Phone className="w-4 h-4 text-brand-500" />
+                <span>{t.hero.ctaCall}</span>
+              </a>
+
+              <a
+                href={emailUrl}
+                target={mobileEmail ? undefined : '_blank'}
+                rel={mobileEmail ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-stone-100 text-navy-900 border border-stone-200 text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all"
+              >
+                <Mail className="w-4 h-4 text-brand-500" />
+                <span>{t.hero.ctaEmail}</span>
               </a>
             </div>
 
-          </div>
-
-          {/* Right Floating Stats Panel */}
-          <div className="lg:col-span-4 hidden lg:block">
-            <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 shadow-2xl border border-white/50 space-y-4 text-slate-900">
-              
-              <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-brand-600 font-bold">Ahmedabad, Gujarat</span>
-                  <h3 className="font-serif text-lg font-bold text-slate-900">Momai Furniture</h3>
-                </div>
-                <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">
-                  25+
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <div className="font-serif text-2xl font-black text-brand-700">{t.hero.stat1}</div>
-                  <div className="text-[11px] text-slate-600 font-medium">{t.hero.stat1Sub}</div>
-                </div>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <div className="font-serif text-2xl font-black text-brand-700">{t.hero.stat2}</div>
-                  <div className="text-[11px] text-slate-600 font-medium">{t.hero.stat2Sub}</div>
-                </div>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <div className="font-serif text-2xl font-black text-brand-700">{t.hero.stat3}</div>
-                  <div className="text-[11px] text-slate-600 font-medium">{t.hero.stat3Sub}</div>
-                </div>
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <div className="font-serif text-2xl font-black text-brand-700">{t.hero.stat4}</div>
-                  <div className="text-[11px] text-slate-600 font-medium">{t.hero.stat4Sub}</div>
-                </div>
-              </div>
-
-              <div className="p-3 bg-brand-50 rounded-xl border border-brand-200 text-xs text-brand-900 font-medium flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-brand-600 flex-shrink-0" />
-                <span>Panchal Hasmukhbhai D. (+91 98796 61139)</span>
-              </div>
-
+            <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span>{t.hero.trustLine}</span>
             </div>
           </div>
 
-        </div>
+          {/* Right Sun-Lit Showcase Carousel */}
+          <div className="lg:col-span-6 animate-fade-slide-up" style={{ animationDelay: '120ms' }}>
+            <div className="relative rounded-3xl overflow-hidden bg-white p-2.5 shadow-soft-lg border border-stone-200/80">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100">
+                {heroSlides.map((slide, idx) => (
+                  <div
+                    key={slide.image}
+                    className={`absolute inset-0 transition-all duration-1000 ease-out ${
+                      currentSlide === idx
+                        ? 'opacity-100 scale-100'
+                        : 'opacity-0 scale-105 pointer-events-none'
+                    }`}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={lang === 'gu' ? slide.labelGu : slide.labelEn}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
 
-        {/* Carousel Slider Controls */}
-        <div className="flex justify-between items-center pt-10">
-          <div className="flex items-center space-x-2">
-            {backgroundSlides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentSlide(i)}
-                className={'h-2 rounded-full transition-all duration-300 ' + (
-                  currentSlide === i ? 'w-8 bg-brand-400' : 'w-2.5 bg-white/40 hover:bg-white/70'
-                )}
-                aria-label={'Slide ' + (i + 1)}
-              />
-            ))}
+                {/* Soft bottom-left architectural badge */}
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+                  <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl shadow-soft border border-white/80">
+                    <span className="text-xs font-semibold text-navy-900 block">
+                      {t.hero.floatingPill}
+                    </span>
+                    <span className="text-[11px] text-slate-500 block">
+                      {lang === 'gu'
+                        ? heroSlides[currentSlide].labelGu
+                        : heroSlides[currentSlide].labelEn}
+                    </span>
+                  </div>
+
+                  {/* Slide Controls */}
+                  <div className="flex items-center gap-1.5 pointer-events-auto">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCurrentSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1))
+                      }
+                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-navy-900 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                      aria-label="Previous interior photo"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
+                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-navy-900 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                      aria-label="Next interior photo"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Minimal Slide Indicators */}
+              <div className="flex items-center justify-center gap-1.5 pt-3 pb-1">
+                {heroSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      currentSlide === idx ? 'w-7 bg-brand-500' : 'w-2 bg-stone-300 hover:bg-stone-400'
+                    }`}
+                    aria-label={`View slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={() => setCurrentSlide((prev) => (prev === 0 ? backgroundSlides.length - 1 : prev - 1))}
-              className="p-2 rounded-full bg-white/20 text-white hover:bg-white/40 backdrop-blur-sm transition-all"
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => setCurrentSlide((prev) => (prev + 1) % backgroundSlides.length)}
-              className="p-2 rounded-full bg-white/20 text-white hover:bg-white/40 backdrop-blur-sm transition-all"
-              aria-label="Next Slide"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         </div>
-
       </div>
     </section>
   );

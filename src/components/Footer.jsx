@@ -1,5 +1,7 @@
 import React from 'react';
-import { Phone, Mail, MapPin, ArrowUp } from 'lucide-react';
+import { ArrowUp, Star } from 'lucide-react';
+import { businessInfo } from '../data/turnkeyData';
+import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
 
 export default function Footer({ t, lang }) {
   const scrollToTop = () => {
@@ -7,70 +9,91 @@ export default function Footer({ t, lang }) {
   };
 
   return (
-    <footer className="bg-slate-50 text-slate-600 pt-12 pb-24 lg:pb-8 border-t border-slate-200 text-xs">
+    <footer className="bg-[#FAF8F5] border-t border-stone-200 pt-12 pb-24 md:pb-10 text-xs text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-slate-200">
-          
-          <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center space-x-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-200">
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-3">
               <img
                 src="/logo.png"
                 alt="Momai Furniture Logo"
-                className="h-12 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
               <div>
-                <span className="font-serif font-bold text-lg text-slate-900 block leading-none">
-                  {lang === 'gu' ? 'મોમાઈ ફર્નિચર' : 'MOMAI FURNITURE'}
+                <span className="font-serif font-bold text-lg text-navy-900 block leading-none">
+                  {businessInfo.brandName}
                 </span>
-                <span className="text-[10px] text-slate-500">
-                  {lang === 'gu' ? 'ગુણવત્તા • વિશ્વાસ • ૨૫+ વર્ષનો અનુભવ' : 'Quality • Comfort • Home'}
+                <span className="text-[11px] text-brand-600 font-medium block mt-1">
+                  {businessInfo.founder}
                 </span>
               </div>
             </div>
-            <p className="text-slate-500 leading-relaxed">
-              Interior & Carpentry Specialist • Residential & Commercial Projects in Ahmedabad & Gujarat.
+            <p className="text-slate-500 leading-relaxed max-w-sm">
+              {t.footer.desc}
             </p>
-            <p className="text-slate-800 font-bold">
-              Panchal Hasmukhbhai D. (+91 98796 61139)
-            </p>
+            <a
+              href={businessInfo.googleBusinessUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-brand-600"
+            >
+              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+              <span>
+                {businessInfo.googleRating} ★ Google Business ({businessInfo.googleReviewCount} Reviews)
+              </span>
+            </a>
           </div>
 
-          <div className="lg:col-span-3 space-y-2">
-            <h4 className="font-bold text-slate-900 uppercase tracking-wider">Quick Navigation</h4>
+          <div className="md:col-span-3 space-y-2">
+            <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
+              Navigation
+            </h4>
             <ul className="space-y-1.5">
-              <li><a href="#home" className="hover:text-slate-900">Home</a></li>
-              <li><a href="#work" className="hover:text-slate-900 text-brand-700 font-semibold">Our Work (Photo Gallery)</a></li>
-              <li><a href="#packages" className="hover:text-slate-900 text-brand-700 font-semibold">1, 2, 3 BHK Packages</a></li>
-              <li><a href="#estimator" className="hover:text-slate-900">Cost Calculator</a></li>
-              <li><a href="#about" className="hover:text-slate-900">About Us</a></li>
-              <li><a href="#contact" className="hover:text-slate-900">Contact Us</a></li>
+              <li><a href="#services" className="hover:text-navy-900">{t.nav.services}</a></li>
+              <li><a href="#pricing" className="hover:text-navy-900">{t.nav.pricing}</a></li>
+              <li><a href="#projects" className="hover:text-navy-900">{t.nav.projects}</a></li>
+              <li><a href="#contact" className="hover:text-navy-900">{t.nav.contact}</a></li>
             </ul>
           </div>
 
-          <div className="lg:col-span-5 space-y-2">
-            <h4 className="font-bold text-slate-900 uppercase tracking-wider">Workshop Location</h4>
-            <p className="text-slate-600">
-              Chandlodia, Ahmedabad, Gujarat 382481, India
+          <div className="md:col-span-4 space-y-2">
+            <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
+              Contact &amp; Studio
+            </h4>
+            <p>{lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}</p>
+            <p>
+              Phone:{' '}
+              <a
+                href={businessInfo.phoneHref}
+                className="font-semibold text-navy-900 hover:text-brand-600"
+              >
+                {businessInfo.phone}
+              </a>
             </p>
-            <p className="text-slate-600">
-              Phone: <a href="tel:+919879661139" className="text-brand-700 font-bold">+91 98796 61139</a>
-            </p>
-            <p className="text-slate-600">
-              Email: <a href="mailto:hasmukhbhaipanchal221277@gmail.com" className="text-slate-700">hasmukhbhaipanchal221277@gmail.com</a>
+            <p>
+              Email:{' '}
+              <a
+                href={buildDirectEmailHref('Inquiry — Momai Furniture', 'Hello Momai Furniture Team,\n\nI would like to inquire about furniture or interior work.')}
+                target={isMobileDevice() ? undefined : '_blank'}
+                rel={isMobileDevice() ? undefined : 'noopener noreferrer'}
+                className="font-medium text-navy-900 hover:text-brand-600"
+              >
+                {businessInfo.email}
+              </a>
             </p>
           </div>
-
         </div>
 
-        <div className="pt-6 flex flex-wrap justify-between items-center gap-4 text-slate-500">
+        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-slate-500">
           <div>
-            © {new Date().getFullYear()} Momai Furniture. All rights reserved. • Ahmedabad, Gujarat
+            &copy; {new Date().getFullYear()} {businessInfo.brandName}. {t.footer.rights}
           </div>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1 text-slate-700 hover:text-slate-900 font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 text-navy-900 font-semibold hover:text-brand-600 transition-colors"
           >
-            <span>Back to Top</span>
+            <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

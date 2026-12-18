@@ -1,33 +1,28 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import WorkGallerySection from './components/WorkGallerySection';
-import HomePackagesSection from './components/HomePackagesSection';
-import CostEstimator from './components/CostEstimator';
-import BeforeAfterSlider from './components/BeforeAfterSlider';
-import AboutSection from './components/AboutSection';
-import Testimonials from './components/Testimonials';
+import TurnkeyServicesSection from './components/TurnkeyServicesSection';
+import PricingTiersSection from './components/PricingTiersSection';
+import ClientCaseStudiesSection from './components/ClientCaseStudiesSection';
 import ContactSection from './components/ContactSection';
-import MobileBottomNav from './components/MobileBottomNav';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 import { translations } from './data/translations';
 
 export default function App() {
-  const [lang, setLang] = useState('gu');
+  // Default to clean English architectural tone; users can switch EN | GU anytime
+  const [lang, setLang] = useState('en');
   const t = translations[lang];
 
   return (
-    <div className="min-h-screen bg-surface-50 text-slate-900 flex flex-col font-sans antialiased">
+    <div className="min-h-screen bg-[#FAF8F5] text-navy-900 flex flex-col font-sans antialiased">
       <Navbar lang={lang} setLang={setLang} t={t} />
-      
+
       <main className="flex-grow">
         <Hero t={t} lang={lang} />
-        <WorkGallerySection t={t} lang={lang} />
-        <HomePackagesSection t={t} lang={lang} />
-        <CostEstimator t={t} lang={lang} />
-        <BeforeAfterSlider lang={lang} />
-        <AboutSection t={t} lang={lang} />
-        <Testimonials lang={lang} />
+        <TurnkeyServicesSection t={t} lang={lang} />
+        <PricingTiersSection t={t} lang={lang} />
+        <ClientCaseStudiesSection t={t} lang={lang} />
         <ContactSection t={t} lang={lang} />
       </main>
 
