@@ -34,7 +34,7 @@ export default function Hero({ t, lang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-6 animate-fade-slide-up">
+          <div className="lg:col-span-7 space-y-6 animate-fade-slide-up">
             {/* Google Business Verified Trust Pill */}
             <a
               href={businessInfo.googleBusinessUrl}
@@ -98,10 +98,10 @@ export default function Hero({ t, lang }) {
             </div>
           </div>
 
-          {/* Right Sun-Lit Showcase Carousel */}
-          <div className="lg:col-span-6 animate-fade-slide-up" style={{ animationDelay: '120ms' }}>
+          {/* Right Real Completed Work Showcase Carousel */}
+          <div className="lg:col-span-5 animate-fade-slide-up max-w-[460px] w-full mx-auto lg:ml-auto" style={{ animationDelay: '120ms' }}>
             <div className="relative rounded-3xl overflow-hidden bg-white p-2.5 shadow-soft-lg border border-stone-200/80">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100">
+              <div className="relative aspect-[4/5] max-h-[500px] w-full rounded-2xl overflow-hidden bg-stone-100">
                 {heroSlides.map((slide, idx) => (
                   <div
                     key={slide.image}

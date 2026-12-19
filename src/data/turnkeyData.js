@@ -22,28 +22,24 @@ export const businessInfo = {
 
 export const heroSlides = [
   {
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&auto=format&fit=crop&q=85",
-    labelEn: "Living Room, POP Ceiling & Custom Console",
-    labelGu: "લિવિંગ રૂમ, POP સીલિંગ & કસ્ટમ ટીવી યુનિટ",
+    image: "/projects/naresh-pritmani/photo-14.jpg",
+    labelEn: "Real Site Work • Floating Fluted TV Unit & Wall Panelling",
+    labelGu: "અસલ સાઇટ કામ • ફ્લોટિંગ ફ્લુટેડ TV યુનિટ & પેનલિંગ",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&auto=format&fit=crop&q=85",
-    labelEn: "Modular Kitchen, Plumbing & Electrical Execution",
-    labelGu: "મોડ્યુલર કિચન, પ્લમ્બિંગ અને ઇલેક્ટ્રિક વર્ક",
+    image: "/projects/naresh-pritmani/photo-19.jpg",
+    labelEn: "Real Site Work • Curved Two-Tone 6-Door Wardrobe",
+    labelGu: "અસલ સાઇટ કામ • ટુ-ટોન કર્વ્ડ 6-ડોર વોર્ડરોબ કબાટ",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1600&auto=format&fit=crop&q=85",
-    labelEn: "Master Bedroom Wardrobe, Hydraulic Bed & Lighting",
-    labelGu: "માસ્ટર બેડરૂમ કબાટ, હાઇડ્રોલિક બેડ & લાઇટિંગ",
+    image: "/projects/naresh-pritmani/photo-01.jpg",
+    labelEn: "Real Site Work • Entrance Foyer, Shoe Cabinet & Safety Door",
+    labelGu: "અસલ સાઇટ કામ • એન્ટ્રન્સ ફોયર, શૂ રેક & સેફ્ટી જાળી ડોર",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&auto=format&fit=crop&q=85",
-    labelEn: "Turnkey Villa Interiors & Custom Woodwork",
-    labelGu: "સંપૂર્ણ બંગલો ટર્નકી ઇન્ટિરિયર અને વુડવર્ક",
+    image: "/projects/naresh-pritmani/photo-23.jpg",
+    labelEn: "Real Site Work • Wooden/PVC Ceiling & Recessed COB Lighting",
+    labelGu: "અસલ સાઇટ કામ • બાલ્કની વુડન/PVC સીલિંગ & COB લાઇટિંગ",
   },
 ];
 
