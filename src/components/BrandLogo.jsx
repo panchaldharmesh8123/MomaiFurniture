@@ -52,9 +52,13 @@ export default function BrandLogo({ size = 'md' }) {
 
       <div className="leading-tight">
         <span className="font-serif font-bold text-lg sm:text-xl text-navy-900 tracking-tight block">
-          DharmAakar
+          DharmAakar{' '}
+          <span className="sr-only">Build &amp; Interiors</span>
         </span>
-        <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-brand-500 block mt-0.5">
+        <span
+          aria-hidden="true"
+          className="text-[10px] font-semibold tracking-[0.16em] uppercase text-brand-500 block mt-0.5"
+        >
           Build &amp; Interiors
         </span>
       </div>

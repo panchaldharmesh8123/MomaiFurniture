@@ -91,7 +91,7 @@ export default function Navbar({ lang, setLang, t }) {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-navy-900 hover:bg-stone-100 transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-brand-500" />
-            <span>{t.nav.call}</span>
+            <span>{businessInfo.phone}</span>
           </a>
 
           <a

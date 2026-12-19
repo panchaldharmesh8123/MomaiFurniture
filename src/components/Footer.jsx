@@ -52,6 +52,7 @@ export default function Footer({ t, lang }) {
             <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
               Contact &amp; Studio
             </h4>
+            <p className="font-semibold text-navy-900">{businessInfo.brandName}</p>
             <p>{lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}</p>
             <p>
               Phone:{' '}

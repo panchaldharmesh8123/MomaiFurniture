@@ -61,10 +61,13 @@ export default function ContactSection({ t, lang }) {
           <Reveal className="lg:col-span-5 flex">
             <div className="w-full bg-[#FAF8F5] rounded-3xl p-7 border border-stone-200 flex flex-col justify-between space-y-6">
               <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-600 mb-1">
+                  {businessInfo.brandName}
+                </p>
                 <h3 className="font-serif text-2xl font-bold text-navy-900 mb-1">
                   {businessInfo.founder}
                 </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-6">
+                <p className="text-xs font-medium text-slate-500 mb-6">
                   {businessInfo.experience} • {businessInfo.teamSize}
                 </p>
 
