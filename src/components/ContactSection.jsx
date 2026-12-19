@@ -15,7 +15,7 @@ export default function ContactSection({ t, lang }) {
 
   const buildInquiryBody = () => {
     return (
-      `Hello Hasmukhbhai (Momai Furniture),\n\n` +
+      `Hello Hasmukhbhai (DharmAakar Build & Interiors),\n\n` +
       `Name: ${formData.name || 'Not provided'}\n` +
       `Phone: ${formData.phone || 'Not provided'}\n` +
       `Scope / Property: ${formData.homeType}\n` +

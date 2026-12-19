@@ -30,13 +30,13 @@ export default function ClientCaseStudiesSection({ t, lang }) {
   };
 
   const getWhatsAppSimilarUrl = (client) => {
-    const msg = `Hello Hasmukhbhai (Momai Furniture),\n\nI saw the *${client.projectTitleEn}* (${client.location}) on your website and would like to inquire about similar turnkey work for my home.`;
+    const msg = `Hello Hasmukhbhai (DharmAakar Build & Interiors),\n\nI saw the *${client.projectTitleEn}* (${client.location}) on your website and would like to inquire about similar turnkey work for my home.`;
     return `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(msg)}`;
   };
 
   const getEmailSimilarUrl = (client) => {
     const subject = `Inquiry Similar to ${client.clientName}'s ${client.projectTitleEn}`;
-    const body = `Hello Momai Furniture,\n\nI saw ${client.clientName}'s review (${client.location}) on your website. I would like to discuss similar work for my home.\n\nMy Name:\nPhone:\nLocation:`;
+    const body = `Hello DharmAakar Build & Interiors,\n\nI saw ${client.clientName}'s review (${client.location}) on your website. I would like to discuss similar work for my home.\n\nMy Name:\nPhone:\nLocation:`;
     return buildDirectEmailHref(subject, body);
   };
   const mobileEmail = isMobileDevice();

@@ -10,23 +10,23 @@ export default function PricingTiersSection({ t, lang }) {
 
   const createMaterialItemWhatsApp = (row) => {
     const work = lang === 'gu' ? row.workGu : row.workEn;
-    const msg = `Hello Hasmukhbhai (Momai Furniture),\n\nI saw your estimated rate list and would like to inquire about:\n• Work: ${work}\n• Estimated Range: Low ${row.low} | High ${row.high} | Premium ${row.premium} (${row.unit})\n\nPlease share details or arrange a site visit in Ahmedabad.`;
+    const msg = `Hello Hasmukhbhai (DharmAakar Build & Interiors),\n\nI saw your estimated rate list and would like to inquire about:\n• Work: ${work}\n• Estimated Range: Low ${row.low} | High ${row.high} | Premium ${row.premium} (${row.unit})\n\nPlease share details or arrange a site visit in Ahmedabad.`;
     return `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(msg)}`;
   };
 
   const createLabourItemWhatsApp = (item) => {
     const name = lang === 'gu' ? item.itemGu : item.itemEn;
-    const msg = `Hello Hasmukhbhai (Momai Furniture),\n\nI would like to inquire about your Basic Labour-Only rate:\n• Item #${item.id}: ${name}\n• Labour Rate: ${item.rateDisplay}\n\nPlease let me know availability for a site visit.`;
+    const msg = `Hello Hasmukhbhai (DharmAakar Build & Interiors),\n\nI would like to inquire about your Basic Labour-Only rate:\n• Item #${item.id}: ${name}\n• Labour Rate: ${item.rateDisplay}\n\nPlease let me know availability for a site visit.`;
     return `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(msg)}`;
   };
 
   const quickWhatsApp = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
-    'Hello Hasmukhbhai (Momai Furniture), I have home furniture / interior requirements (With Material or Labour-Only) and would like an estimate.'
+    'Hello Hasmukhbhai (DharmAakar Build & Interiors), I have home furniture / interior requirements (With Material or Labour-Only) and would like an estimate.'
   )}`;
 
   const quickEmailUrl = buildDirectEmailHref(
-    'Furniture & Interior Rate Estimate — Momai Furniture',
-    'Hello Momai Furniture Team,\n\nI would like to know the exact Ahmedabad estimate for my home (With Material or Labour-Only).\n\nWork Type:\nLocation:\nPhone Number:'
+    'Furniture & Interior Rate Estimate — DharmAakar Build & Interiors',
+    'Hello DharmAakar Build & Interiors Team,\n\nI would like to know the exact Ahmedabad estimate for my home (With Material or Labour-Only).\n\nWork Type:\nLocation:\nPhone Number:'
   );
   const mobileEmail = isMobileDevice();
 

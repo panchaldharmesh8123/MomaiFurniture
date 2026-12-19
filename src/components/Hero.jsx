@@ -14,12 +14,12 @@ export default function Hero({ t, lang }) {
   }, []);
 
   const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
-    'Hello Hasmukhbhai (Momai Furniture), I would like to request a quote for furniture / interior work at my home (With Material or Labour-Only).'
+    'Hello Hasmukhbhai (DharmAakar Build & Interiors), I would like to request a quote for furniture / interior work at my home (With Material or Labour-Only).'
   )}`;
 
   const emailUrl = buildDirectEmailHref(
-    'Furniture & Interior Work Inquiry — Momai Furniture',
-    'Hello Momai Furniture Team,\n\nI would like to inquire about home interior / carpentry work (Turnkey With Material or Labour-Only: Furniture / POP Ceiling / Electrical / Plumbing / Aluminium & PVC).\n\nProperty / Work Needed:\nLocation in Ahmedabad:\nPhone Number:'
+    'Furniture & Interior Work Inquiry — DharmAakar Build & Interiors',
+    'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about home interior / carpentry work (Turnkey With Material or Labour-Only: Furniture / POP Ceiling / Electrical / Plumbing / Aluminium & PVC).\n\nProperty / Work Needed:\nLocation in Ahmedabad:\nPhone Number:'
   );
   const mobileEmail = isMobileDevice();
 

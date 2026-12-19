@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp, Star } from 'lucide-react';
 import { businessInfo } from '../data/turnkeyData';
 import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
+import BrandLogo from './BrandLogo';
 
 export default function Footer({ t, lang }) {
   const scrollToTop = () => {
@@ -13,20 +14,11 @@ export default function Footer({ t, lang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-200">
           <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-3">
-              <img
-                src="/logo.png"
-                alt="Momai Furniture Logo"
-                className="h-11 w-auto object-contain"
-              />
-              <div>
-                <span className="font-serif font-bold text-lg text-navy-900 block leading-none">
-                  {businessInfo.brandName}
-                </span>
-                <span className="text-[11px] text-brand-600 font-medium block mt-1">
-                  {businessInfo.founder}
-                </span>
-              </div>
+            <div className="space-y-1">
+              <BrandLogo size="lg" />
+              <span className="text-xs text-slate-600 font-medium block pt-1">
+                {businessInfo.founder}
+              </span>
             </div>
             <p className="text-slate-500 leading-relaxed max-w-sm">
               {t.footer.desc}
@@ -73,7 +65,7 @@ export default function Footer({ t, lang }) {
             <p>
               Email:{' '}
               <a
-                href={buildDirectEmailHref('Inquiry — Momai Furniture', 'Hello Momai Furniture Team,\n\nI would like to inquire about furniture or interior work.')}
+                href={buildDirectEmailHref('Inquiry — DharmAakar Build & Interiors', 'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about furniture or interior work.')}
                 target={isMobileDevice() ? undefined : '_blank'}
                 rel={isMobileDevice() ? undefined : 'noopener noreferrer'}
                 className="font-medium text-navy-900 hover:text-brand-600"

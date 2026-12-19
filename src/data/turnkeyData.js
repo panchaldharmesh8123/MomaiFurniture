@@ -1,7 +1,7 @@
 export const businessInfo = {
-  brandName: "Momai Furniture - Carpentry & Interior Work",
-  shortName: "MOMAI",
-  tagline: "Carpentry & Turnkey Interiors",
+  brandName: "DharmAakar Build & Interiors",
+  shortName: "DharmAakar",
+  tagline: "Build & Interiors",
   founder: "Panchal Hasmukhbhai D.",
   experience: "25+ Years",
   teamSize: "10+ Skilled Craftsmen & Technicians",

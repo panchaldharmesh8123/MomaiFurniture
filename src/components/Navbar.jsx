@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, MessageCircle, Menu, X } from 'lucide-react';
 import { businessInfo } from '../data/turnkeyData';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar({ lang, setLang, t }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,7 +36,7 @@ export default function Navbar({ lang, setLang, t }) {
   ];
 
   const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
-    'Hello Hasmukhbhai (Momai Furniture), I would like a quote for furniture / interior work (With Material or Labour-Only).'
+    'Hello Hasmukhbhai (DharmAakar Build & Interiors), I would like a quote for furniture / interior work (With Material or Labour-Only).'
   )}`;
 
   return (
@@ -48,20 +49,8 @@ export default function Navbar({ lang, setLang, t }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <a href="#home" className="flex items-center gap-3 group shrink-0">
-          <img
-            src="/logo.png"
-            alt="Momai Furniture Logo"
-            className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="hidden sm:block leading-tight">
-            <span className="font-serif font-bold text-base sm:text-lg text-navy-900 tracking-tight block">
-              MOMAI
-            </span>
-            <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-brand-500 block">
-              Furniture &amp; Interiors
-            </span>
-          </div>
+        <a href="#home" className="shrink-0" aria-label="DharmAakar Build & Interiors Home">
+          <BrandLogo />
         </a>
 
         {/* Clean Center Navigation */}

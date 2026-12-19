@@ -36,7 +36,7 @@ export default function TurnkeyServicesSection({ t, lang }) {
             const title = lang === 'gu' ? service.titleGu : service.titleEn;
             const desc = lang === 'gu' ? service.descGu : service.descEn;
             const waLink = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
-              `Hello Hasmukhbhai (Momai Furniture), I want to inquire about ${service.titleEn} at my home.`
+              `Hello Hasmukhbhai (DharmAakar Build & Interiors), I want to inquire about ${service.titleEn} at my home.`
             )}`;
 
             return (

@@ -10,7 +10,7 @@ export const translations = {
       whatsappQuote: "WhatsApp Quote",
     },
     hero: {
-      googleBadge: "Momai Furniture • 5.0★ Google Reviews",
+      googleBadge: "DharmAakar Build & Interiors • 5.0★ Google Reviews",
       headline: "Complete Turnkey Home Interiors — Designed & Built at Your Home",
       subheadline:
         "End-to-end on-site execution across Ahmedabad & Gujarat: Custom Furniture, POP Ceiling, Electrical, Plumbing, Aluminium & PVC — available both Turnkey (With Material) and Labour-Only.",
@@ -48,7 +48,7 @@ export const translations = {
       eyebrow: "REAL HOMES, VERIFIED GOOGLE REVIEWS",
       title: "Client Case Studies & 5.0★ Google Reviews",
       subtitle:
-        "Real feedback from Momai Furniture - Carpentry & Interior Work on Google. Click any card to inspect the work scope and photos.",
+        "Verified 5.0★ reviews from our Google Business profile (Momai Furniture - Carpentry & Interior Work). Click any card to inspect the work scope and photos.",
       viewWorkLink: "View Work & Photos",
       googleBtn: "View on Google Business",
       modalScopeTitle: "Turnkey Scope Executed at This Home",
@@ -88,7 +88,7 @@ export const translations = {
       whatsappQuote: "વોટ્સએપ ભાવ",
     },
     hero: {
-      googleBadge: "Momai Furniture • 5.0★ Google રિવ્યુઝ",
+      googleBadge: "DharmAakar Build & Interiors • 5.0★ Google રિવ્યુઝ",
       headline: "સંપૂર્ણ ટર્નકી હોમ ઇન્ટિરિયર — તમારા ઘરે જ ડિઝાઇન અને નિર્માણ",
       subheadline:
         "અમદાવાદ & ગુજરાતમાં સાઇટ પર જઈને કમ્પ્લીટ કામ: કસ્ટમ ફર્નિચર, POP સીલિંગ, ઇલેક્ટ્રિક, પ્લમ્બિંગ, એલ્યુમિનિયમ & PVC — મટીરીયલ સાથે (ટર્નકી) અને ફક્ત મજૂરી (Labour-Only) બંને વિકલ્પ ઉપલબ્ધ.",

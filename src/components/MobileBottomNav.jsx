@@ -4,7 +4,7 @@ import { businessInfo } from '../data/turnkeyData';
 
 export default function MobileBottomNav({ t }) {
   const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
-    'Hello Hasmukhbhai (Momai Furniture), I would like to inquire about turnkey home interior work.'
+    'Hello Hasmukhbhai (DharmAakar Build & Interiors), I would like to inquire about furniture or interior work.'
   )}`;
 
   return (

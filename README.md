@@ -1,9 +1,8 @@
 <div align="center">
-  <img src="./public/logo.png" alt="Momai Furniture Logo" width="220" />
-  <h1>Momai Furniture (મોમાઈ ફર્નિચર)</h1>
-  <p><strong>Interior & Carpentry Specialist • Ahmedabad, Gujarat</strong></p>
+  <h1>DharmAakar Build &amp; Interiors</h1>
+  <p><strong>Turnkey Home Interiors, Custom Carpentry &amp; On-Site Execution • Ahmedabad, Gujarat</strong></p>
   <p>
-    <a href="https://momaifurnichers.netlify.app/" target="_blank"><strong>🌐 Live Website: https://momaifurnichers.netlify.app/</strong></a>
+    <a href="https://dharmaakar-build-interiors.netlify.app/" target="_blank"><strong>🌐 Live Website: https://dharmaakar-build-interiors.netlify.app/</strong></a>
   </p>
 
   [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/panchaldharmesh8123/MomaiFurniture)
@@ -13,12 +12,13 @@
 
 ## ✨ Key Features
 
-- **Bilingual Experience (English & ગુજરાતી)**: Instant toggle between English and Gujarati across all sections.
-- **Dynamic Hero Background Slider**: Showcases Solid Teak Mandirs, Modular Kitchens, Hydraulic Storage Beds, and Luxury Living Room Sofas.
-- **Our Work Photo Gallery**: Filterable project gallery (`Modular Kitchen`, `Divine Mandir`, `Bedroom & Wardrobes`, `Living Room & Sofas`, `TV Unit & Paneling`, `On-Site Carpentry`) with lightbox preview and direct WhatsApp inquiry.
-- **1 BHK, 2 BHK, 3 BHK & Bungalow Packages**: Interactive comparison between **With Material (મટીરીયલ સાથે)** and **Labour Only (મટીરીયલ વગર)** budgets.
-- **Interactive Furniture Cost Calculator**: Calculate area/quantity estimates and send pre-filled quotes directly to WhatsApp.
-- **Before / After Transformation Slider**: Interactive comparison of raw workshop carpentry vs. finished luxury interiors.
+- **English-First Studio Experience (`EN | GU` Toggle)**: Clean, light architectural design (`#FAF8F5` warm alabaster, `#182946` navy, `#9C6F44` bronze) with smooth scroll-reveal animations.
+- **6 Turnkey Services**: Custom Furniture & Carpentry, POP & False Ceiling, Electrical & Lighting, Plumbing & Sanitary, Aluminium & PVC Work, and 2D / 3D Interior Design — available for both **Turnkey (With Material)** and **Labour-Only** projects.
+- **2-Tab Estimated Rate List**:
+  - **With Material Rate List**: Ahmedabad estimated market rates across Low, High & Premium material grades.
+  - **Basic Labour Rate Card (21 Items)**: Official 21-item carpentry & furniture labour rate card (when client provides material).
+- **Verified Google Business Reviews & Client Case Studies**: Features 5.0★ Google Business reviews and clickable project modals (including Naresh Pritmani's 18 real on-site photos).
+- **Direct Contact**: 1-click WhatsApp quotes, direct Email compose (Gmail on desktop / native Mail on mobile), and `tel:+919879661139` click-to-call.
 
 ---
 
@@ -27,7 +27,7 @@
 - **Framework**: React 18 + Vite
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
-- **Hosting / Deployment**: Netlify (`netlify.toml` configured for `npm run build` -> `dist`)
+- **Hosting / Deployment**: Netlify (`https://dharmaakar-build-interiors.netlify.app/`)
 
 ---
 
@@ -48,6 +48,7 @@ npm run build
 
 ## 📞 Contact
 
-- **Craftsman**: Panchal Hasmukhbhai D.
+- **Craftsman & Founder**: Panchal Hasmukhbhai D.
 - **Phone / WhatsApp**: +91 98796 61139
+- **Email**: hasmukhbhaipanchal221277@gmail.com
 - **Location**: Chandlodia, Ahmedabad, Gujarat, India
