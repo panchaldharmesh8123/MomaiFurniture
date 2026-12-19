@@ -1,14 +1,38 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Layers, FolderKanban, BadgeIndianRupee, MessageCircle, Phone } from 'lucide-react';
 import { businessInfo } from '../data/turnkeyData';
 
 export default function MobileBottomNav({ t }) {
+  const [hasNetlifyBadge, setHasNetlifyBadge] = useState(false);
+
+  useEffect(() => {
+    const checkBadge = () => {
+      setHasNetlifyBadge(Boolean(document.getElementById('nl-badge-frame')));
+    };
+
+    checkBadge();
+    const observer = new MutationObserver(checkBadge);
+    observer.observe(document.body, { childList: true, subtree: false });
+    const timer = setTimeout(checkBadge, 2500);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
+  }, []);
+
   const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
     'Hello Hasmukhbhai (DharmAakar Build & Interiors), I would like to inquire about furniture or interior work.'
   )}`;
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5 shadow-soft-lg">
+    <div
+      className={`md:hidden fixed z-40 bg-white/95 backdrop-blur-md border-stone-200 px-2 py-1.5 shadow-soft-lg transition-all duration-200 ${
+        hasNetlifyBadge
+          ? 'bottom-[66px] left-2 right-2 rounded-2xl border'
+          : 'bottom-0 left-0 right-0 border-t'
+      }`}
+    >
       <div className="grid grid-cols-5 gap-1 text-center">
         <a
           href="#services"

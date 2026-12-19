@@ -18,6 +18,8 @@ export const businessInfo = {
   addressGu: "અમદાવાદ, ગુજરાત (ચાંદલોડિયા સ્ટુડિયો & સાઇટ સર્વિસ)",
   hoursEn: "Mon – Sun: 9:00 AM – 8:30 PM",
   hoursGu: "સોમ – રવિ: સવારે 9:00 – રાત્રે 8:30",
+  instagramUrl: "https://www.instagram.com/hasmukh_panchal_8123?igsh=ZzQ3eTV0Y25tMHJp",
+  facebookUrl: "https://www.facebook.com/hasmukh.panchal.125?mibextid=rS40aB7S9Ucbxw6v",
 };
 
 export const heroSlides = [
@@ -338,7 +340,7 @@ export const clientCaseStudies = [
     projectTitleEn: "Residential Carpentry & Aluminium Turnkey",
     projectTitleGu: "રેસિડેન્શિયલ ફર્નિચર અને એલ્યુમિનિયમ કામ",
     location: "Ahmedabad, Gujarat",
-    tierUsed: "Signature (High Material)",
+    tierUsed: "High Material • Turnkey",
     rating: "5.0",
     date: "Google Review • Recent",
     reviewEn:
@@ -346,20 +348,19 @@ export const clientCaseStudies = [
     reviewGu:
       "ખૂબ જ વ્યાજબી ભાવ. દરેક કામમાં ઝડપી પ્રતિસાદ, મદદરૂપ સ્વભાવ અને સંપૂર્ણ કામ સ્મૂધ રીતે પૂર્ણ કરી આપે છે.",
     servicesDone: ["Custom Furniture", "Aluminium & PVC", "POP Ceiling", "Electrical"],
-    coverImage:
-      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1000&auto=format&fit=crop&q=80",
+    coverImage: "/projects/naresh-pritmani/photo-08.jpg",
     scopeSummary: [
       {
         area: "Kitchen & Utility",
-        work: "Durable modular kitchen setup with waterproof utility & aluminium sliding work.",
+        work: "Matte grey modular kitchen with loft storage, tandem drawers & waterproof PVC utility.",
       },
       {
         area: "Ceiling & Lighting",
-        work: "Clean gypsum ceiling border with recessed warm LED lighting points.",
+        work: "POP false ceiling with recessed profile LED tracks & warm COB spotlights.",
       },
       {
-        area: "Wardrobes & Framing",
-        work: "Custom room-fit wardrobes and smooth hardware installation.",
+        area: "Aluminium & Glass Bath",
+        work: "Heavy-section aluminium bathroom glass partition, basin vanity & concealed plumbing.",
       },
       {
         area: "Smooth Handover",
@@ -368,20 +369,20 @@ export const clientCaseStudies = [
     ],
     photos: [
       {
-        url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1000&auto=format&fit=crop&q=80",
-        caption: "Modular Kitchen & Hardware Finish (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-08.jpg",
+        caption: "Real Site Work • Modular Kitchen & Loft Cabinets",
       },
       {
-        url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000&auto=format&fit=crop&q=80",
-        caption: "Wardrobe & Interior Woodwork (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-16.jpg",
+        caption: "Real Site Work • Aluminium Glass Partition & Plumbing",
       },
       {
-        url: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1000&auto=format&fit=crop&q=80",
-        caption: "TV Unit & Lighting Setup (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-15.jpg",
+        caption: "Real Site Work • Waterproof PVC Sliding Storage",
       },
       {
-        url: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1000&auto=format&fit=crop&q=80",
-        caption: "Living Area Seating & Console (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-22.jpg",
+        caption: "Real Site Work • POP Ceiling with Profile LED Tracks",
       },
     ],
   },
@@ -392,26 +393,25 @@ export const clientCaseStudies = [
     projectTitleEn: "Complete Home Furniture & Service Execution",
     projectTitleGu: "કમ્પ્લીટ હોમ ફર્નિચર અને સર્વિસ વર્ક",
     location: "Ahmedabad, Gujarat",
-    tierUsed: "Signature (High Material)",
+    tierUsed: "High Material • Turnkey",
     rating: "5.0",
     date: "Google Review • Recent",
     reviewEn: "Good sarvish and amazing furniture wark and all work is good.",
     reviewGu: "સારી સર્વિસ અને અદ્ભુત ફર્નિચર વર્ક — બધું જ કામ ઉત્તમ થયું છે.",
     servicesDone: ["Custom Furniture", "POP Ceiling", "Electrical", "Plumbing"],
-    coverImage:
-      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1000&auto=format&fit=crop&q=80",
+    coverImage: "/projects/naresh-pritmani/photo-11.jpg",
     scopeSummary: [
       {
         area: "Master Bedroom",
-        work: "Hydraulic storage double bed, side tables & floor-to-ceiling wardrobe.",
+        work: "Storage double bed, side boxes, herringbone wall panelling & 5-door wardrobe.",
       },
       {
-        area: "Living & TV Unit",
-        work: "Wall-mounted floating TV unit with concealed wire ducts.",
+        area: "Dressing & Storage",
+        work: "Full-length mirror dressing unit with concealed storage drawers.",
       },
       {
-        area: "Plumbing & Electrical",
-        work: "Concealed wiring, switchboard upgrades & bathroom/kitchen plumbing.",
+        area: "Doors & Electrical",
+        work: "Wood laminate doors with black handles, concealed switches & LED points.",
       },
       {
         area: "Finishing",
@@ -420,20 +420,20 @@ export const clientCaseStudies = [
     ],
     photos: [
       {
-        url: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1000&auto=format&fit=crop&q=80",
-        caption: "Bedroom Bed & Wardrobe Setup (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-11.jpg",
+        caption: "Real Site Work • Master Bed & Herringbone Wall Panelling",
       },
       {
-        url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&auto=format&fit=crop&q=80",
-        caption: "Cushioned Headboard & Lighting (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-13.jpg",
+        caption: "Real Site Work • 5-Door Matte Grey Wardrobe & Loft",
       },
       {
-        url: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1000&auto=format&fit=crop&q=80",
-        caption: "Display Storage Cabinet (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-12.jpg",
+        caption: "Real Site Work • Dressing Mirror & Bedside Drawer",
       },
       {
-        url: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=1000&auto=format&fit=crop&q=80",
-        caption: "Side Console & Joinery Detail (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-17.jpg",
+        caption: "Real Site Work • Walnut Laminate Room Door & Hardware",
       },
     ],
   },
@@ -444,28 +444,27 @@ export const clientCaseStudies = [
     projectTitleEn: "Custom Woodwork & Turnkey Home Interior",
     projectTitleGu: "કસ્ટમ વુડવર્ક અને ટર્નકી હોમ ઇન્ટિરિયર",
     location: "Ahmedabad, Gujarat",
-    tierUsed: "Essential / Signature",
+    tierUsed: "Low / High Material",
     rating: "5.0",
     date: "Google Reviews • Recent",
     reviewEn:
       "Excellent work and service. Great price and dependable on-site carpentry execution from start to finish.",
     reviewGu:
       "ઉત્તમ કામ અને સર્વિસ, સાથે જ ખૂબ જ વ્યાજબી ભાવ અને સાઇટ પર વિશ્વાસપાત્ર કામગીરી.",
-    servicesDone: ["Custom Furniture", "POP Ceiling", "PVC & Aluminium", "3D Design"],
-    coverImage:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000&auto=format&fit=crop&q=80",
+    servicesDone: ["Custom Furniture", "POP Ceiling", "PVC & Aluminium", "Safety Jali"],
+    coverImage: "/projects/naresh-pritmani/photo-09.jpg",
     scopeSummary: [
       {
-        area: "Custom Carpentry",
-        work: "Pooja mandir, dressing table, and modular storage crafted to custom room dimensions.",
+        area: "Mandir & Crockery",
+        work: "Custom CNC mandala pooja mandir paired with tall glass crockery display cabinet.",
       },
       {
-        area: "POP & Lighting",
-        work: "False ceiling design with energy-efficient spotlights and ceiling fans.",
+        area: "Bedroom & Arch Wall",
+        work: "Bedroom arch wall molding, POP ceiling lighting, study wardrobe & loft storage.",
       },
       {
-        area: "PVC & Doors",
-        work: "Door laminate renovation, safety jali door & waterproof PVC utility panels.",
+        area: "Entrance & Safety Door",
+        work: "Main safety jali door framing, foyer shoe cabinet & matching curved bedroom doors.",
       },
       {
         area: "Budget Transparency",
@@ -474,20 +473,20 @@ export const clientCaseStudies = [
     ],
     photos: [
       {
-        url: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000&auto=format&fit=crop&q=80",
-        caption: "Living Room & Custom Woodwork (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-09.jpg",
+        caption: "Real Site Work • CNC Pooja Mandir & Glass Crockery Cabinet",
       },
       {
-        url: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1000&auto=format&fit=crop&q=80",
-        caption: "Dining & Laminate Finish (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-18.jpg",
+        caption: "Real Site Work • Bedroom Arch Molding, POP Ceiling & Bed",
       },
       {
-        url: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=1000&auto=format&fit=crop&q=80",
-        caption: "Study Desk & Storage Shelving (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-10.jpg",
+        caption: "Real Site Work • Study Wardrobe, Loft & Glass Display",
       },
       {
-        url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&auto=format&fit=crop&q=80",
-        caption: "Open Kitchen & Partition Work (Sample Preview)",
+        url: "/projects/naresh-pritmani/photo-02.jpg",
+        caption: "Real Site Work • Main Door Wood Laminate & Safety Jali",
       },
     ],
   },

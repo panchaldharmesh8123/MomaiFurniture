@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import Reveal from './Reveal';
 import { clientCaseStudies, businessInfo } from '../data/turnkeyData';
-import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
+import { buildDirectEmailHref } from '../utils/contactHelpers';
 
 export default function ClientCaseStudiesSection({ t, lang }) {
   const [selectedClient, setSelectedClient] = useState(null);
@@ -39,7 +39,6 @@ export default function ClientCaseStudiesSection({ t, lang }) {
     const body = `Hello DharmAakar Build & Interiors,\n\nI saw ${client.clientName}'s review (${client.location}) on your website. I would like to discuss similar work for my home.\n\nMy Name:\nPhone:\nLocation:`;
     return buildDirectEmailHref(subject, body);
   };
-  const mobileEmail = isMobileDevice();
 
   return (
     <section id="projects" className="py-16 sm:py-24 bg-[#FAF8F5] border-t border-stone-200/80">
@@ -323,8 +322,6 @@ export default function ClientCaseStudiesSection({ t, lang }) {
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={getEmailSimilarUrl(selectedClient)}
-                  target={mobileEmail ? undefined : '_blank'}
-                  rel={mobileEmail ? undefined : 'noopener noreferrer'}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-xs font-semibold text-navy-900 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-brand-500" />

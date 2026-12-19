@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dharmaakar-build-interiors.netlify.app/sitemap.xml

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MessageCircle, Star, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { businessInfo, heroSlides } from '../data/turnkeyData';
-import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
+import { buildDirectEmailHref } from '../utils/contactHelpers';
 
 export default function Hero({ t, lang }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -21,7 +21,6 @@ export default function Hero({ t, lang }) {
     'Furniture & Interior Work Inquiry — DharmAakar Build & Interiors',
     'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about home interior / carpentry work (Turnkey With Material or Labour-Only: Furniture / POP Ceiling / Electrical / Plumbing / Aluminium & PVC).\n\nProperty / Work Needed:\nLocation in Ahmedabad:\nPhone Number:'
   );
-  const mobileEmail = isMobileDevice();
 
   return (
     <section
@@ -83,8 +82,6 @@ export default function Hero({ t, lang }) {
 
               <a
                 href={emailUrl}
-                target={mobileEmail ? undefined : '_blank'}
-                rel={mobileEmail ? undefined : 'noopener noreferrer'}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-stone-100 text-navy-900 border border-stone-200 text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all"
               >
                 <Mail className="w-4 h-4 text-brand-500" />

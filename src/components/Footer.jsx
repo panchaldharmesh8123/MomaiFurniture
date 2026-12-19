@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowUp, Star } from 'lucide-react';
+import { ArrowUp, Star, Instagram, Facebook } from 'lucide-react';
 import { businessInfo } from '../data/turnkeyData';
-import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
+import { buildDirectEmailHref } from '../utils/contactHelpers';
 import BrandLogo from './BrandLogo';
 
 export default function Footer({ t, lang }) {
@@ -10,7 +10,7 @@ export default function Footer({ t, lang }) {
   };
 
   return (
-    <footer className="bg-[#FAF8F5] border-t border-stone-200 pt-12 pb-24 md:pb-10 text-xs text-slate-600">
+    <footer className="bg-[#FAF8F5] border-t border-stone-200 pt-12 pb-36 md:pb-10 text-xs text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-200">
           <div className="md:col-span-5 space-y-3">
@@ -23,17 +23,40 @@ export default function Footer({ t, lang }) {
             <p className="text-slate-500 leading-relaxed max-w-sm">
               {t.footer.desc}
             </p>
-            <a
-              href={businessInfo.googleBusinessUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-brand-600"
-            >
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-              <span>
-                {businessInfo.googleRating} ★ Google Business ({businessInfo.googleReviewCount} Reviews)
-              </span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={businessInfo.googleBusinessUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-brand-600"
+              >
+                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                <span>
+                  {businessInfo.googleRating} ★ Google Business ({businessInfo.googleReviewCount} Reviews)
+                </span>
+              </a>
+
+              <div className="inline-flex items-center gap-2">
+                <a
+                  href={businessInfo.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-1.5 rounded-lg bg-white border border-stone-200 text-navy-900 hover:border-brand-300 hover:text-brand-600 transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={businessInfo.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="p-1.5 rounded-lg bg-white border border-stone-200 text-navy-900 hover:border-brand-300 hover:text-brand-600 transition-colors"
+                >
+                  <Facebook className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="md:col-span-3 space-y-2">
@@ -67,8 +90,6 @@ export default function Footer({ t, lang }) {
               Email:{' '}
               <a
                 href={buildDirectEmailHref('Inquiry — DharmAakar Build & Interiors', 'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about furniture or interior work.')}
-                target={isMobileDevice() ? undefined : '_blank'}
-                rel={isMobileDevice() ? undefined : 'noopener noreferrer'}
                 className="font-medium text-navy-900 hover:text-brand-600"
               >
                 {businessInfo.email}

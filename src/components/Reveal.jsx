@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Smooth scroll-triggered entrance reveal with optional stagger delay.
+ * Fast, responsive scroll-triggered reveal with pre-viewport margin so fast scrolling never lags.
  */
 export default function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null);
@@ -18,17 +18,19 @@ export default function Reveal({ children, delay = 0, className = '' }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const cappedDelay = Math.min(delay, 160);
+
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${cappedDelay}ms` }}
       className={`reveal-base ${visible ? 'reveal-visible' : ''} ${className}`}
     >
       {children}

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink, Instagram, Facebook } from 'lucide-react';
 import Reveal from './Reveal';
 import { businessInfo } from '../data/turnkeyData';
-import { buildDirectEmailHref, isMobileDevice } from '../utils/contactHelpers';
+import { buildDirectEmailHref } from '../utils/contactHelpers';
 
 export default function ContactSection({ t, lang }) {
   const [formData, setFormData] = useState({
@@ -37,7 +37,6 @@ export default function ContactSection({ t, lang }) {
     `Furniture & Interior Inquiry from ${formData.name || 'Website Visitor'} (${formData.homeType})`,
     buildInquiryBody()
   );
-  const mobileEmail = isMobileDevice();
 
   return (
     <section id="contact" className="py-16 sm:py-24 bg-white border-t border-stone-200/80">
@@ -91,8 +90,6 @@ export default function ContactSection({ t, lang }) {
                       <span className="text-slate-500 text-xs block">Email</span>
                       <a
                         href={emailUrl}
-                        target={mobileEmail ? undefined : '_blank'}
-                        rel={mobileEmail ? undefined : 'noopener noreferrer'}
                         className="font-semibold text-navy-900 hover:text-brand-600 transition-colors break-all"
                       >
                         {businessInfo.email}
@@ -131,13 +128,36 @@ export default function ContactSection({ t, lang }) {
                 </div>
               </div>
 
-              <a
-                href={businessInfo.phoneHref}
-                className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-navy-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
-              >
-                <Phone className="w-4 h-4 text-brand-500" />
-                <span>{t.contact.callNow}</span>
-              </a>
+              <div className="space-y-3">
+                <a
+                  href={businessInfo.phoneHref}
+                  className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-navy-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-brand-500" />
+                  <span>{t.contact.callNow}</span>
+                </a>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={businessInfo.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-navy-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-brand-500" />
+                    <span>Instagram</span>
+                  </a>
+                  <a
+                    href={businessInfo.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-navy-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Facebook className="w-3.5 h-3.5 text-brand-500" />
+                    <span>Facebook</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </Reveal>
 
@@ -242,8 +262,6 @@ export default function ContactSection({ t, lang }) {
 
                 <a
                   href={emailUrl}
-                  target={mobileEmail ? undefined : '_blank'}
-                  rel={mobileEmail ? undefined : 'noopener noreferrer'}
                   className="py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-950 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <Mail className="w-4 h-4" />

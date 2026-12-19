@@ -17,7 +17,7 @@ export const officialRateCard = [
     part: 1,
     category: "kitchen",
     itemEn: "Kitchen Platform (Basket)",
-    itemGu: "કિચન પ્લેટફોર્મ (પર બાસ્કેટ)",
+    itemGu: "કિચન પ્લેટફોર્મ (બાસ્કેટ)",
     rate: 350,
     unit: "Sq.ft",
     rateDisplay: "₹350 / Sq.ft",
