@@ -48,7 +48,8 @@ npm run build
 
 ## 📞 Contact
 
-- **Craftsman & Founder**: Panchal Hasmukhbhai D.
-- **Phone / WhatsApp**: +91 98796 61139
+- **Craftsman & Founder**: Panchal Hasmukhbhai D. (Since 2001)
+- **Phone / WhatsApp**: +91 98796 61139 (098796 61139)
 - **Email**: hasmukhbhaipanchal221277@gmail.com
-- **Location**: Chandlodia, Ahmedabad, Gujarat, India
+- **Service Area**: On-Site Home Service & Custom Workshop Delivery — Ahmedabad & Gujarat
+- **Accepted Payments**: GPay, PhonePe / UPI, Cash, Bank Transfer, Cheque

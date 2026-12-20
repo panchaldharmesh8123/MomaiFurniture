@@ -17,7 +17,7 @@ export const translations = {
       ctaWhatsapp: "Get Quote on WhatsApp",
       ctaCall: "Call +91 98796 61139",
       ctaEmail: "Email Inquiry",
-      floatingPill: "25+ Years • Turnkey & Labour-Only",
+      floatingPill: "Since 2001 • 25+ Years • Turnkey & Labour-Only",
       trustLine:
         "Full-home Turnkey projects or Labour-Only carpentry & single-trade work — minimal material wastage & honest Ahmedabad rates.",
     },
@@ -48,7 +48,7 @@ export const translations = {
       eyebrow: "REAL HOMES, VERIFIED GOOGLE REVIEWS",
       title: "Client Case Studies & 5.0★ Google Reviews",
       subtitle:
-        "Verified 5.0★ reviews from our Google Business profile (Momai Furniture - Carpentry & Interior Work). Click any card to inspect the work scope and photos.",
+        "Verified 5.0★ reviews from DharmAakar Build & Interiors (formerly Momai Furniture) on Google. Click any card to inspect the work scope and photos.",
       viewWorkLink: "View Work & Photos",
       googleBtn: "View on Google Business",
       modalScopeTitle: "Turnkey Scope Executed at This Home",
@@ -73,7 +73,7 @@ export const translations = {
       callNow: "Call +91 98796 61139",
     },
     footer: {
-      desc: "Complete Turnkey Home Interior & Carpentry Execution Studio serving Ahmedabad & Gujarat for over 25 years.",
+      desc: "Complete Turnkey Home Interior & Carpentry Execution serving Ahmedabad & Gujarat since 2001 (On-Site Home Service Only).",
       rights: "All rights reserved.",
     },
   },
@@ -95,7 +95,7 @@ export const translations = {
       ctaWhatsapp: "વોટ્સએપ પર ભાવ પૂછો",
       ctaCall: "કોલ +91 98796 61139",
       ctaEmail: "ઈમેઇલ ઇન્ક્વાયરી",
-      floatingPill: "૨૫+ વર્ષ • ટર્નકી & મજૂરી કામ",
+      floatingPill: "૨૦૦૧ થી કાર્યરત • ૨૫+ વર્ષ • ટર્નકી & મજૂરી",
       trustLine:
         "આખા ઘરનું ટર્નકી કામ હોય કે ફક્ત મજૂરી (Labour-Only) કામ — મટીરીયલના ઓછા બગાડ અને વ્યાજબી અમદાવાદ માર્કેટ ભાવ સાથે.",
     },
@@ -126,7 +126,7 @@ export const translations = {
       eyebrow: "વાસ્તવિક ઘરો અને 5.0★ Google રિવ્યુઝ",
       title: "ક્લાયન્ટ પ્રોજેક્ટ્સ અને Google રિવ્યુઝ",
       subtitle:
-        "Google Business પરથી અમારા ગ્રાહકોના સાચા રિવ્યુઝ. ઘરનું કામ અને ફોટા જોવા માટે કોઈપણ કાર્ડ પર ક્લિક કરો.",
+        "DharmAakar Build & Interiors (પૂર્વે Momai Furniture) ના Google Business પરના સાચા 5.0★ રિવ્યુઝ. ઘરનું કામ અને ફોટા જોવા કોઈપણ કાર્ડ પર ક્લિક કરો.",
       viewWorkLink: "કામ અને ફોટા જુઓ",
       googleBtn: "Google Business પર જુઓ",
       modalScopeTitle: "આ ઘરમાં કરેલ ટર્નકી કામની વિગત",

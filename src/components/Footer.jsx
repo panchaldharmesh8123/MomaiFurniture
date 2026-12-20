@@ -17,7 +17,7 @@ export default function Footer({ t, lang }) {
             <div className="space-y-1">
               <BrandLogo size="lg" />
               <span className="text-xs text-slate-600 font-medium block pt-1">
-                {businessInfo.founder}
+                {businessInfo.founder} • {businessInfo.since}
               </span>
             </div>
             <p className="text-slate-500 leading-relaxed max-w-sm">
@@ -73,7 +73,7 @@ export default function Footer({ t, lang }) {
 
           <div className="md:col-span-4 space-y-2">
             <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
-              Contact &amp; Studio
+              Contact &amp; Service Area
             </h4>
             <p className="font-semibold text-navy-900">{businessInfo.brandName}</p>
             <p>{lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}</p>
@@ -84,7 +84,8 @@ export default function Footer({ t, lang }) {
                 className="font-semibold text-navy-900 hover:text-brand-600"
               >
                 {businessInfo.phone}
-              </a>
+              </a>{' '}
+              <span className="text-slate-500">({businessInfo.phoneLocal})</span>
             </p>
             <p>
               Email:{' '}
@@ -94,6 +95,10 @@ export default function Footer({ t, lang }) {
               >
                 {businessInfo.email}
               </a>
+            </p>
+            <p className="text-slate-500 pt-1">
+              <strong className="text-navy-900">Payments:</strong>{' '}
+              {lang === 'gu' ? businessInfo.paymentMethodsGu : businessInfo.paymentMethodsEn}
             </p>
           </div>
         </div>

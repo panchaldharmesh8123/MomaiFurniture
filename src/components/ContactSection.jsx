@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink, Instagram, Facebook } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink, Instagram, Facebook, CreditCard } from 'lucide-react';
 import Reveal from './Reveal';
 import { businessInfo } from '../data/turnkeyData';
 import { buildDirectEmailHref } from '../utils/contactHelpers';
@@ -81,6 +81,9 @@ export default function ContactSection({ t, lang }) {
                       >
                         {businessInfo.phone}
                       </a>
+                      <span className="text-xs text-slate-500 ml-1.5">
+                        ({businessInfo.phoneLocal})
+                      </span>
                     </div>
                   </div>
 
@@ -100,7 +103,7 @@ export default function ContactSection({ t, lang }) {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div>
-                      <span className="text-slate-500 text-xs block">Studio &amp; Service Area</span>
+                      <span className="text-slate-500 text-xs block">Service Area (Home Service Only)</span>
                       <span className="text-navy-900 font-medium block">
                         {lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}
                       </span>
@@ -122,6 +125,16 @@ export default function ContactSection({ t, lang }) {
                       <span className="text-slate-500 text-xs block">Working Hours</span>
                       <span className="text-navy-900 font-medium">
                         {lang === 'gu' ? businessInfo.hoursGu : businessInfo.hoursEn}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <CreditCard className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
+                    <div>
+                      <span className="text-slate-500 text-xs block">Payment Methods</span>
+                      <span className="text-navy-900 font-medium">
+                        {lang === 'gu' ? businessInfo.paymentMethodsGu : businessInfo.paymentMethodsEn}
                       </span>
                     </div>
                   </div>
