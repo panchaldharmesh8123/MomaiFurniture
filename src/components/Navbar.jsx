@@ -11,7 +11,7 @@ export default function Navbar({ lang, setLang, t }) {
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 18);
-      const ids = ['home', 'services', 'pricing', 'projects', 'contact'];
+      const ids = ['home', 'services', 'pricing', 'projects', 'reviews', 'contact'];
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el) {
@@ -31,7 +31,7 @@ export default function Navbar({ lang, setLang, t }) {
     { id: 'services', href: '#services', label: t.nav.services },
     { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'pricing', href: '#pricing', label: t.nav.pricing },
-    { id: 'reviews', href: '#projects', label: t.nav.reviews },
+    { id: 'reviews', href: '#reviews', label: t.nav.reviews },
     { id: 'contact', href: '#contact', label: t.nav.contact },
   ];
 

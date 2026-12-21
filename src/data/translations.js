@@ -31,9 +31,12 @@ export const translations = {
       eyebrow: "AHMEDABAD ESTIMATED RATE LIST",
       title: "Estimated Rate List — With Material & Labour-Only",
       subtitle:
-        "Clear item-wise estimated rates for Ahmedabad homes. Compare With Material estimates (Low / High / Premium) or view our 21-item Basic Labour Rate Card.",
+        "Choose a work category below (Furniture, POP, Electrical, Plumbing, Aluminium or Basic Labour Rates) and click to view the detailed estimate in a popup.",
+      viewRatesBtn: "View Rates",
       viewMaterialList: "With Material Rate List",
       viewLabour: "Basic Labour Rate Card (21 Items)",
+      labourAvailableNote:
+        "Note: Labour-Only option is also available for this category — contact us after site measurement for exact labour rates.",
       materialEstimateNote:
         "Note: These are estimated Ahmedabad market rates (Material + Labour included). Final pricing is confirmed after a free on-site measurement & material selection.",
       labourCardTitle: "Official Furniture & Carpentry Labour Rate Card (Basic Rates)",
@@ -44,18 +47,26 @@ export const translations = {
       email: "Email Us",
       call: "Call +91 98796 61139",
     },
-    caseStudies: {
-      eyebrow: "REAL HOMES, VERIFIED GOOGLE REVIEWS",
-      title: "Client Case Studies & 5.0★ Google Reviews",
+    clientWork: {
+      eyebrow: "CLIENT WORK GALLERY",
+      title: "Completed Home Work by Client",
       subtitle:
-        "Verified 5.0★ reviews from DharmAakar Build & Interiors (formerly Momai Furniture) on Google. Click any card to inspect the work scope and photos.",
-      viewWorkLink: "View Work & Photos",
-      googleBtn: "View on Google Business",
-      modalScopeTitle: "Turnkey Scope Executed at This Home",
-      modalPhotosTitle: "Project Work Photos",
-      modalAskSimilar: "Request Similar Work on WhatsApp",
+        "Click on a client card to open a popup with all real site photos and their review.",
+      photosLabel: "Photos",
+      viewPhotosBtn: "View Photos & Review",
+      modalPhotosTitle: "Site Work Photos",
+      modalReviewTitle: "Client Review",
+      askSimilar: "Ask Quote on WhatsApp",
       modalEmailQuote: "Email Us",
       modalCallQuote: "Call Now",
+    },
+    starReviews: {
+      eyebrow: "VERIFIED GOOGLE STAR RATINGS",
+      title: "Client Star Ratings",
+      subtitle:
+        "Verified 5.0★ Google ratings given to DharmAakar Build & Interiors (formerly Momai Furniture) by our clients.",
+      googleBtn: "View on Google Business",
+      starsOutOf: "5.0 / 5 Stars",
     },
     contact: {
       eyebrow: "FREE SITE VISIT & MEASUREMENT",
@@ -109,9 +120,12 @@ export const translations = {
       eyebrow: "અમદાવાદ અંદાજિત ભાવ લિસ્ટ",
       title: "અંદાજિત ભાવ લિસ્ટ — મટીરીયલ સાથે અને ફક્ત મજૂરી",
       subtitle:
-        "અમદાવાદના ચાલુ માર્કેટ મુજબ આઇટમ-વાઇઝ અંદાજિત ભાવ. Low / High / Premium મટીરીયલ સાથેના અંદાજ અથવા ૨૧ આઇટમનું બેઝિક લેબર રેટ કાર્ડ જુઓ.",
+        "તમારે જે કામનો ભાવ જોવો હોય (ફર્નિચર, POP, ઇલેક્ટ્રિક, પ્લમ્બિંગ, એલ્યુમિનિયમ કે બેઝિક લેબર રેટ) તેના કાર્ડ પર ક્લિક કરીને પોપઅપમાં ભાવ જુઓ.",
+      viewRatesBtn: "ભાવ જુઓ",
       viewMaterialList: "મટીરીયલ સાથે ભાવ લિસ્ટ",
       viewLabour: "બેઝિક લેબર રેટ કાર્ડ (૨૧ આઇટમ)",
+      labourAvailableNote:
+        "નોંધ: આ કેટેગરીમાં ફક્ત મજૂરી (Labour-Only) નો વિકલ્પ પણ ઉપલબ્ધ છે — સાઇટ વિઝિટ બાદ ચોક્કસ લેબર ભાવ જાણી શકો છો.",
       materialEstimateNote:
         "નોંધ: આ અમદાવાદ માર્કેટ મુજબ અંદાજિત (Estimate) ભાવ છે (મટીરીયલ + મજૂરી સાથે). ચોક્કસ ભાવ સાઇટ વિઝિટ, માપ અને મટીરીયલ પસંદગી બાદ નક્કી થશે.",
       labourCardTitle: "ફર્નિચર અને કાર્પેન્ટ્રી લેબર રેટ કાર્ડ (ફક્ત મજૂરી દર)",
@@ -122,18 +136,26 @@ export const translations = {
       email: "ઈમેઇલ કરો",
       call: "કોલ +91 98796 61139",
     },
-    caseStudies: {
-      eyebrow: "વાસ્તવિક ઘરો અને 5.0★ Google રિવ્યુઝ",
-      title: "ક્લાયન્ટ પ્રોજેક્ટ્સ અને Google રિવ્યુઝ",
+    clientWork: {
+      eyebrow: "ક્લાયન્ટ વર્ક ગેલેરી",
+      title: "ક્લાયન્ટના નામ મુજબ કામના ફોટા",
       subtitle:
-        "DharmAakar Build & Interiors (પૂર્વે Momai Furniture) ના Google Business પરના સાચા 5.0★ રિવ્યુઝ. ઘરનું કામ અને ફોટા જોવા કોઈપણ કાર્ડ પર ક્લિક કરો.",
-      viewWorkLink: "કામ અને ફોટા જુઓ",
-      googleBtn: "Google Business પર જુઓ",
-      modalScopeTitle: "આ ઘરમાં કરેલ ટર્નકી કામની વિગત",
-      modalPhotosTitle: "પ્રોજેક્ટ વર્ક ફોટા",
-      modalAskSimilar: "આવા કામ માટે વોટ્સએપ કરો",
+        "કામના બધા ફોટા અને ક્લાયન્ટનો રિવ્યુ પોપઅપમાં જોવા માટે ક્લાયન્ટ કાર્ડ પર ક્લિક કરો.",
+      photosLabel: "ફોટા",
+      viewPhotosBtn: "ફોટા અને રિવ્યુ જુઓ",
+      modalPhotosTitle: "સાઇટ વર્ક ફોટા",
+      modalReviewTitle: "ક્લાયન્ટ રિવ્યુ",
+      askSimilar: "આવા કામનો ભાવ પૂછો",
       modalEmailQuote: "ઈમેઇલ કરો",
       modalCallQuote: "કોલ કરો",
+    },
+    starReviews: {
+      eyebrow: "ગૂગલ ક્લાયન્ટ સ્ટાર રેટિંગ્સ",
+      title: "ક્લાયન્ટ સ્ટાર રેટિંગ્સ (5.0★)",
+      subtitle:
+        "DharmAakar Build & Interiors (પૂર્વે Momai Furniture) ને ક્લાયન્ટ્સ દ્વારા મળેલા સાચા Google સ્ટાર રેટિંગ્સ.",
+      googleBtn: "Google Business પર જુઓ",
+      starsOutOf: "5.0 / 5 સ્ટાર",
     },
     contact: {
       eyebrow: "મફત સાઇટ વિઝિટ અને માપ",

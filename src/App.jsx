@@ -3,7 +3,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TurnkeyServicesSection from './components/TurnkeyServicesSection';
 import PricingTiersSection from './components/PricingTiersSection';
-import ClientCaseStudiesSection from './components/ClientCaseStudiesSection';
+import ClientWorkSection from './components/ClientWorkSection';
+import ClientReviewsSection from './components/ClientReviewsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -22,7 +23,8 @@ export default function App() {
         <Hero t={t} lang={lang} />
         <TurnkeyServicesSection t={t} lang={lang} />
         <PricingTiersSection t={t} lang={lang} />
-        <ClientCaseStudiesSection t={t} lang={lang} />
+        <ClientWorkSection t={t} lang={lang} />
+        <ClientReviewsSection t={t} lang={lang} />
         <ContactSection t={t} lang={lang} />
       </main>
 

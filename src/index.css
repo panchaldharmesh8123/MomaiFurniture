@@ -54,3 +54,26 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Smooth continuous horizontal auto-slide marquee for star reviews */
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slide {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slide:hover,
+.animate-marquee-slide:focus-within,
+.animate-marquee-slide.is-paused {
+  animation-play-state: paused;
+}

@@ -145,6 +145,7 @@ export const materialGradeLegend = [
 // Current Ahmedabad Item-Wise Estimated Rates (Material + Labour Included)
 export const itemWiseRateComparison = [
   {
+    category: "furniture",
     workEn: "Modular Kitchen (Carcass + Shutters + Hardware)",
     workGu: "મોડ્યુલર કિચન (સ્ટ્રક્ચર + શટર + હાર્ડવેર)",
     unit: "Sq.ft",
@@ -153,6 +154,7 @@ export const itemWiseRateComparison = [
     premium: "₹2,100 – ₹2,600+",
   },
   {
+    category: "furniture",
     workEn: "Wardrobe / Storage Cabinet",
     workGu: "વોર્ડરોબ / કબાટ",
     unit: "Sq.ft",
@@ -161,6 +163,7 @@ export const itemWiseRateComparison = [
     premium: "₹1,700 – ₹2,200+",
   },
   {
+    category: "furniture",
     workEn: "Double Bed (Box / Hydraulic Storage)",
     workGu: "ડબલ બેડ (બોક્સ / હાઈડ્રોલિક સ્ટોરેજ)",
     unit: "Piece",
@@ -169,6 +172,7 @@ export const itemWiseRateComparison = [
     premium: "₹58,000 – ₹85,000+",
   },
   {
+    category: "furniture",
     workEn: "TV Unit & Wall Paneling",
     workGu: "ટીવી યુનિટ અને વોલ પેનલિંગ",
     unit: "Sq.ft",
@@ -177,6 +181,7 @@ export const itemWiseRateComparison = [
     premium: "₹1,550 – ₹2,100+",
   },
   {
+    category: "ceiling",
     workEn: "POP / Gypsum False Ceiling",
     workGu: "POP / જીપ્સમ ફોલ્સ સીલિંગ",
     unit: "Sq.ft",
@@ -185,6 +190,8 @@ export const itemWiseRateComparison = [
     premium: "₹150 – ₹240+",
   },
   {
+    category: "pvc-ceiling",
+    matchCategories: ["ceiling", "aluminium"],
     workEn: "PVC Ceiling & Waterproof Wall Panels (Installed)",
     workGu: "PVC સીલિંગ અને વોટરપ્રૂફ વોલ પેનલ",
     unit: "Sq.ft",
@@ -193,6 +200,7 @@ export const itemWiseRateComparison = [
     premium: "₹185 – ₹260+",
   },
   {
+    category: "electrical",
     workEn: "Electrical Wiring & Switchboard Points",
     workGu: "ઇલેક્ટ્રિક વાયરિંગ અને સ્વિચબોર્ડ પોઇન્ટ",
     unit: "Per Point",
@@ -201,6 +209,7 @@ export const itemWiseRateComparison = [
     premium: "₹700 – ₹950+",
   },
   {
+    category: "plumbing",
     workEn: "Plumbing & Sanitary Piping (Per Bathroom)",
     workGu: "પ્લમ્બિંગ & સેનિટરી વર્ક (પ્રતિ બાથરૂમ)",
     unit: "Per Unit",
@@ -209,6 +218,7 @@ export const itemWiseRateComparison = [
     premium: "₹45,000 – ₹65,000+",
   },
   {
+    category: "aluminium",
     workEn: "Aluminium Sliding Windows & Profile Glass",
     workGu: "એલ્યુમિનિયમ સ્લાઇડિંગ વિન્ડો & પ્રોફાઇલ ગ્લાસ",
     unit: "Sq.ft",
@@ -218,50 +228,145 @@ export const itemWiseRateComparison = [
   },
 ];
 
-// Real verified Google Business Reviews from "Momai Furniture - Carpentry & Interior Work"
-// Naresh Pritmani includes real on-site project photos; remaining cards use preview images until client photos are supplied.
-export const clientCaseStudies = [
+export const rateCategories = [
   {
-    id: "google-naresh",
+    id: "furniture",
+    mode: "material",
+    iconName: "Armchair",
+    titleEn: "Furniture & Carpentry",
+    titleGu: "ફર્નિચર અને સુથારી કામ",
+    summaryEn: "Kitchen, Wardrobe, Bed & TV Unit",
+    summaryGu: "કિચન, વોર્ડરોબ, બેડ અને TV યુનિટ",
+    badgeEn: "With Material",
+    badgeGu: "મટીરીયલ સાથે",
+    startingEn: "From ₹750 / Sq.ft",
+    startingGu: "₹750 / Sq.ft થી શરૂ",
+    categories: ["furniture"],
+  },
+  {
+    id: "ceiling",
+    mode: "material",
+    iconName: "Layers",
+    titleEn: "POP & False Ceiling",
+    titleGu: "POP અને ફોલ્સ સીલિંગ",
+    summaryEn: "POP, Gypsum & PVC Ceiling Panels",
+    summaryGu: "POP, જીપ્સમ અને PVC સીલિંગ",
+    badgeEn: "With Material",
+    badgeGu: "મટીરીયલ સાથે",
+    startingEn: "From ₹65 / Sq.ft",
+    startingGu: "₹65 / Sq.ft થી શરૂ",
+    categories: ["ceiling"],
+  },
+  {
+    id: "electrical",
+    mode: "material",
+    iconName: "Lightbulb",
+    titleEn: "Electrical & Lighting",
+    titleGu: "ઇલેક્ટ્રિક અને લાઇટિંગ",
+    summaryEn: "Wiring, Switchboards & LED Points",
+    summaryGu: "વાયરિંગ, સ્વિચબોર્ડ & LED પોઇન્ટ",
+    badgeEn: "With Material",
+    badgeGu: "મટીરીયલ સાથે",
+    startingEn: "From ₹350 / Point",
+    startingGu: "₹350 / પોઇન્ટ થી શરૂ",
+    categories: ["electrical"],
+  },
+  {
+    id: "plumbing",
+    mode: "material",
+    iconName: "Droplets",
+    titleEn: "Plumbing & Sanitary",
+    titleGu: "પ્લમ્બિંગ અને સેનિટરી",
+    summaryEn: "Bathroom Piping & Sanitary Fittings",
+    summaryGu: "બાથરૂમ પાઇપિંગ અને સેનિટરી ફિટિંગ",
+    badgeEn: "With Material",
+    badgeGu: "મટીરીયલ સાથે",
+    startingEn: "From ₹22,000 / Unit",
+    startingGu: "₹22,000 / યુનિટ થી શરૂ",
+    categories: ["plumbing"],
+  },
+  {
+    id: "aluminium",
+    mode: "material",
+    iconName: "Grid",
+    titleEn: "Aluminium & PVC Work",
+    titleGu: "એલ્યુમિનિયમ અને PVC",
+    summaryEn: "Sliding Windows, Glass & PVC Panels",
+    summaryGu: "સ્લાઇડિંગ વિન્ડો, ગ્લાસ & PVC",
+    badgeEn: "With Material",
+    badgeGu: "મટીરીયલ સાથે",
+    startingEn: "From ₹75 / Sq.ft",
+    startingGu: "₹75 / Sq.ft થી શરૂ",
+    categories: ["aluminium"],
+  },
+  {
+    id: "labour",
+    mode: "labour",
+    iconName: "Hammer",
+    titleEn: "Basic Carpentry Labour Rates",
+    titleGu: "બેઝિક ફર્નિચર લેબર રેટ (મજૂરી)",
+    summaryEn: "21-Item Official Labour-Only Rate Card",
+    summaryGu: "૨૧ આઇટમનું ફક્ત મજૂરી દર કાર્ડ",
+    badgeEn: "Labour-Only",
+    badgeGu: "ફક્ત મજૂરી",
+    startingEn: "From ₹180 / Sq.ft",
+    startingGu: "₹180 / Sq.ft થી શરૂ",
+    categories: [],
+  },
+];
+
+// Verified Google Business star ratings — displays only reviewer name & star rating
+export const clientStarReviews = [
+  {
+    id: "rev-naresh",
     clientName: "Naresh Pritmani",
-    reviewerBadge: "Google Local Guide • 14 Reviews",
-    projectTitleEn: "Complete Turnkey Home Execution (Flat 1101)",
-    projectTitleGu: "સંપૂર્ણ ટર્નકી હોમ ઇન્ટિરિયર પ્રોજેક્ટ (ફ્લેટ 1101)",
-    location: "Ahmedabad, Gujarat",
-    tierUsed: "High Material • Full Turnkey",
+    stars: 5,
     rating: "5.0",
-    date: "Google Review • Real Site Photos",
+    source: "Google Review",
+  },
+  {
+    id: "rev-harsh",
+    clientName: "Harsh Mekhiya",
+    stars: 5,
+    rating: "5.0",
+    source: "Google Review",
+  },
+  {
+    id: "rev-hiren",
+    clientName: "Hiren Panchal",
+    stars: 5,
+    rating: "5.0",
+    source: "Google Review",
+  },
+  {
+    id: "rev-piyush",
+    clientName: "Piyush Panchal",
+    stars: 5,
+    rating: "5.0",
+    source: "Google Review",
+  },
+  {
+    id: "rev-payal",
+    clientName: "Payal Panchal",
+    stars: 5,
+    rating: "5.0",
+    source: "Google Review",
+  },
+];
+
+// Client Work Photo Galleries — grouped by Client Name + real site photos + their review inside the popup.
+// Add new clients here as photos & client names are provided.
+export const clientWorkGalleries = [
+  {
+    id: "client-naresh-pritmani",
+    clientName: "Naresh Pritmani",
+    location: "Ahmedabad, Gujarat",
+    rating: "5.0",
+    coverImage: "/projects/naresh-pritmani/photo-14.jpg",
     reviewEn:
       "I had a wonderful experience with their furniture and carpentry work. What really impressed me is their genuine care for customers and their commitment to providing the best solutions. They focus on minimising material wastage by using materials smartly and efficiently, helping customers save money without compromising on quality. Honest, customer-first approach and quality workmanship.",
     reviewGu:
       "ફર્નિચર અને સુથારી કામમાં અદ્ભુત અનુભવ. ગ્રાહકના બજેટમાં જ શ્રેષ્ઠ સલાહ અને મટીરીયલનો ઓછામાં ઓછો બગાડ કરીને ક્વોલિટી કામ કરી આપે છે. ખર્ચ વધારવાને બદલે સાચું માર્ગદર્શન આપે છે.",
-    servicesDone: [
-      "Custom Furniture",
-      "POP & PVC Ceiling",
-      "Electrical & LED",
-      "Plumbing & Glass Bath",
-      "Aluminium & PVC",
-      "Safety Jali Door",
-    ],
-    coverImage: "/projects/naresh-pritmani/photo-14.jpg",
-    scopeSummary: [
-      {
-        area: "Living Room, TV Unit & Entrance",
-        work: "Floating curved fluted-wood TV console, wall frames, main safety jali door (Flat 1101), shoe cabinet & foyer panelling.",
-      },
-      {
-        area: "Modular Kitchen & Pooja Mandir",
-        work: "Two-tone matte grey modular kitchen with loft & tandem drawers, built-in CNC mandala mandir & tall glass crockery showcase.",
-      },
-      {
-        area: "Master & Guest Bedrooms",
-        work: "Curved two-tone 6-door wardrobe, 5-door matte grey wardrobe, hydraulic bed, herringbone wall panels, dressing & matching doors.",
-      },
-      {
-        area: "POP, Electrical, Plumbing & PVC",
-        work: "Profile LED false ceiling, wooden-finish balcony ceiling with COB lights, CNC basin vanity, bathroom glass partition & PVC sliding storage.",
-      },
-    ],
     photos: [
       {
         url: "/projects/naresh-pritmani/photo-14.jpg",
@@ -285,7 +390,7 @@ export const clientCaseStudies = [
       },
       {
         url: "/projects/naresh-pritmani/photo-02.jpg",
-        caption: "Main Door Wood Laminate & Heavy Safety Jali (Flat 1101)",
+        caption: "Main Door Wood Laminate & Heavy Safety Jali",
       },
       {
         url: "/projects/naresh-pritmani/photo-11.jpg",
@@ -338,159 +443,57 @@ export const clientCaseStudies = [
     ],
   },
   {
-    id: "google-harsh",
-    clientName: "Harsh Mekhiya",
-    reviewerBadge: "Verified Google Review",
-    projectTitleEn: "Residential Carpentry & Aluminium Turnkey",
-    projectTitleGu: "રેસિડેન્શિયલ ફર્નિચર અને એલ્યુમિનિયમ કામ",
-    location: "Ahmedabad, Gujarat",
-    tierUsed: "High Material • Turnkey",
-    rating: "5.0",
-    date: "Google Review • Recent",
-    reviewEn:
-      "Great price. They are responsive, helpful, and ensure everything is handled smoothly. Highly recommended!",
-    reviewGu:
-      "ખૂબ જ વ્યાજબી ભાવ. દરેક કામમાં ઝડપી પ્રતિસાદ, મદદરૂપ સ્વભાવ અને સંપૂર્ણ કામ સ્મૂધ રીતે પૂર્ણ કરી આપે છે.",
-    servicesDone: ["Custom Furniture", "Aluminium & PVC", "POP Ceiling", "Electrical"],
-    coverImage: "/projects/naresh-pritmani/photo-08.jpg",
-    scopeSummary: [
-      {
-        area: "Kitchen & Utility",
-        work: "Matte grey modular kitchen with loft storage, tandem drawers & waterproof PVC utility.",
-      },
-      {
-        area: "Ceiling & Lighting",
-        work: "POP false ceiling with recessed profile LED tracks & warm COB spotlights.",
-      },
-      {
-        area: "Aluminium & Glass Bath",
-        work: "Heavy-section aluminium bathroom glass partition, basin vanity & concealed plumbing.",
-      },
-      {
-        area: "Smooth Handover",
-        work: "Single-team coordination from initial measurement through final clean handover.",
-      },
-    ],
+    id: "client-adani-shantigram-bungalows",
+    clientName: "Adani Shantigram Bungalows",
+    coverImage: "/projects/adani-shantigram-bungalows/photo-01.jpg",
     photos: [
       {
-        url: "/projects/naresh-pritmani/photo-08.jpg",
-        caption: "Real Site Work • Modular Kitchen & Loft Cabinets",
+        url: "/projects/adani-shantigram-bungalows/photo-01.jpg",
+        caption: "Outdoor Solid Wood Bungalow Decking & Courtyard Flooring",
       },
       {
-        url: "/projects/naresh-pritmani/photo-16.jpg",
-        caption: "Real Site Work • Aluminium Glass Partition & Plumbing",
+        url: "/projects/adani-shantigram-bungalows/photo-02.jpg",
+        caption: "Full Courtyard Wooden Deck Installation",
       },
       {
-        url: "/projects/naresh-pritmani/photo-15.jpg",
-        caption: "Real Site Work • Waterproof PVC Sliding Storage",
+        url: "/projects/adani-shantigram-bungalows/photo-03.jpg",
+        caption: "Pyramid Solid Teak Wood Gazebo Ceiling Craftsmanship",
       },
       {
-        url: "/projects/naresh-pritmani/photo-22.jpg",
-        caption: "Real Site Work • POP Ceiling with Profile LED Tracks",
-      },
-    ],
-  },
-  {
-    id: "google-hiren",
-    clientName: "Hiren Panchal",
-    reviewerBadge: "Verified Google Review • 3 Photos",
-    projectTitleEn: "Complete Home Furniture & Service Execution",
-    projectTitleGu: "કમ્પ્લીટ હોમ ફર્નિચર અને સર્વિસ વર્ક",
-    location: "Ahmedabad, Gujarat",
-    tierUsed: "High Material • Turnkey",
-    rating: "5.0",
-    date: "Google Review • Recent",
-    reviewEn: "Good sarvish and amazing furniture wark and all work is good.",
-    reviewGu: "સારી સર્વિસ અને અદ્ભુત ફર્નિચર વર્ક — બધું જ કામ ઉત્તમ થયું છે.",
-    servicesDone: ["Custom Furniture", "POP Ceiling", "Electrical", "Plumbing"],
-    coverImage: "/projects/naresh-pritmani/photo-11.jpg",
-    scopeSummary: [
-      {
-        area: "Master Bedroom",
-        work: "Storage double bed, side boxes, herringbone wall panelling & 5-door wardrobe.",
+        url: "/projects/adani-shantigram-bungalows/photo-04.jpg",
+        caption: "Living & Bar Lounge Seating, Emerald Sofa & POP Cove Ceiling",
       },
       {
-        area: "Dressing & Storage",
-        work: "Full-length mirror dressing unit with concealed storage drawers.",
+        url: "/projects/adani-shantigram-bungalows/photo-05.jpg",
+        caption: "Wooden Flooring Lounge, Center Table & Profile POP Lighting",
       },
       {
-        area: "Doors & Electrical",
-        work: "Wood laminate doors with black handles, concealed switches & LED points.",
+        url: "/projects/adani-shantigram-bungalows/photo-06.jpg",
+        caption: "Luxury Drawing Room Sofa Set & Classic Wall Molding",
       },
       {
-        area: "Finishing",
-        work: "Clean laminate pasting, edge banding & timely completion.",
-      },
-    ],
-    photos: [
-      {
-        url: "/projects/naresh-pritmani/photo-11.jpg",
-        caption: "Real Site Work • Master Bed & Herringbone Wall Panelling",
+        url: "/projects/adani-shantigram-bungalows/photo-07.jpg",
+        caption: "Grand Veneer Dining Table, Wall Panelling & POP Ceiling",
       },
       {
-        url: "/projects/naresh-pritmani/photo-13.jpg",
-        caption: "Real Site Work • 5-Door Matte Grey Wardrobe & Loft",
+        url: "/projects/adani-shantigram-bungalows/photo-08.jpg",
+        caption: "Executive Study Desk & Gloss Veneer Display Cabinets",
       },
       {
-        url: "/projects/naresh-pritmani/photo-12.jpg",
-        caption: "Real Site Work • Dressing Mirror & Bedside Drawer",
+        url: "/projects/adani-shantigram-bungalows/photo-09.jpg",
+        caption: "Custom Veneer & Brass Bookcase Display Unit",
       },
       {
-        url: "/projects/naresh-pritmani/photo-17.jpg",
-        caption: "Real Site Work • Walnut Laminate Room Door & Hardware",
-      },
-    ],
-  },
-  {
-    id: "google-piyush-payal",
-    clientName: "Piyush Panchal & Payal Panchal",
-    reviewerBadge: "Verified Google Reviews • 5.0 ★",
-    projectTitleEn: "Custom Woodwork & Turnkey Home Interior",
-    projectTitleGu: "કસ્ટમ વુડવર્ક અને ટર્નકી હોમ ઇન્ટિરિયર",
-    location: "Ahmedabad, Gujarat",
-    tierUsed: "Low / High Material",
-    rating: "5.0",
-    date: "Google Reviews • Recent",
-    reviewEn:
-      "Excellent work and service. Great price and dependable on-site carpentry execution from start to finish.",
-    reviewGu:
-      "ઉત્તમ કામ અને સર્વિસ, સાથે જ ખૂબ જ વ્યાજબી ભાવ અને સાઇટ પર વિશ્વાસપાત્ર કામગીરી.",
-    servicesDone: ["Custom Furniture", "POP Ceiling", "PVC & Aluminium", "Safety Jali"],
-    coverImage: "/projects/naresh-pritmani/photo-09.jpg",
-    scopeSummary: [
-      {
-        area: "Mandir & Crockery",
-        work: "Custom CNC mandala pooja mandir paired with tall glass crockery display cabinet.",
+        url: "/projects/adani-shantigram-bungalows/photo-10.jpg",
+        caption: "Master Bedroom Suite with Upholstered Bed & Ceiling Cove",
       },
       {
-        area: "Bedroom & Arch Wall",
-        work: "Bedroom arch wall molding, POP ceiling lighting, study wardrobe & loft storage.",
+        url: "/projects/adani-shantigram-bungalows/photo-11.jpg",
+        caption: "Master Bedroom Lounge Seating & Sliding Balcony Window",
       },
       {
-        area: "Entrance & Safety Door",
-        work: "Main safety jali door framing, foyer shoe cabinet & matching curved bedroom doors.",
-      },
-      {
-        area: "Budget Transparency",
-        work: "Clear rate structure with honest material and labour estimates.",
-      },
-    ],
-    photos: [
-      {
-        url: "/projects/naresh-pritmani/photo-09.jpg",
-        caption: "Real Site Work • CNC Pooja Mandir & Glass Crockery Cabinet",
-      },
-      {
-        url: "/projects/naresh-pritmani/photo-18.jpg",
-        caption: "Real Site Work • Bedroom Arch Molding, POP Ceiling & Bed",
-      },
-      {
-        url: "/projects/naresh-pritmani/photo-10.jpg",
-        caption: "Real Site Work • Study Wardrobe, Loft & Glass Display",
-      },
-      {
-        url: "/projects/naresh-pritmani/photo-02.jpg",
-        caption: "Real Site Work • Main Door Wood Laminate & Safety Jali",
+        url: "/projects/adani-shantigram-bungalows/photo-12.jpg",
+        caption: "Walk-In Wardrobe Room with Glass Partition & Full-Height Shutters",
       },
     ],
   },

@@ -67,6 +67,7 @@ export default function Footer({ t, lang }) {
               <li><a href="#services" className="hover:text-navy-900">{t.nav.services}</a></li>
               <li><a href="#pricing" className="hover:text-navy-900">{t.nav.pricing}</a></li>
               <li><a href="#projects" className="hover:text-navy-900">{t.nav.projects}</a></li>
+              <li><a href="#reviews" className="hover:text-navy-900">{t.nav.reviews}</a></li>
               <li><a href="#contact" className="hover:text-navy-900">{t.nav.contact}</a></li>
             </ul>
           </div>
