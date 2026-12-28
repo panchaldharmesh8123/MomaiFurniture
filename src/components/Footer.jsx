@@ -10,14 +10,14 @@ export default function Footer({ t, lang }) {
   };
 
   return (
-    <footer className="bg-[#FAF8F5] border-t border-stone-200 pt-12 pb-36 md:pb-10 text-xs text-slate-600">
+    <footer className="bg-[#FAF8F5] border-t border-stone-200 pt-12 pb-20 md:pb-10 text-xs text-slate-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-200">
           <div className="md:col-span-5 space-y-3">
             <div className="space-y-1">
               <BrandLogo size="lg" />
               <span className="text-xs text-slate-600 font-medium block pt-1">
-                {businessInfo.founder} • {businessInfo.since}
+                {businessInfo.founder} • {lang === 'gu' ? '૨૦૦૧ થી' : businessInfo.since}
               </span>
             </div>
             <p className="text-slate-500 leading-relaxed max-w-sm">
@@ -32,7 +32,8 @@ export default function Footer({ t, lang }) {
               >
                 <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                 <span>
-                  {businessInfo.googleRating} ★ Google Business ({businessInfo.googleReviewCount} Reviews)
+                  {businessInfo.googleRating} ★ Google Business ({businessInfo.googleReviewCount}{' '}
+                  {t.footer.reviewsSuffix})
                 </span>
               </a>
 
@@ -61,7 +62,7 @@ export default function Footer({ t, lang }) {
 
           <div className="md:col-span-3 space-y-2">
             <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
-              Navigation
+              {t.footer.navHeading}
             </h4>
             <ul className="space-y-1.5">
               <li><a href="#services" className="hover:text-navy-900">{t.nav.services}</a></li>
@@ -74,12 +75,12 @@ export default function Footer({ t, lang }) {
 
           <div className="md:col-span-4 space-y-2">
             <h4 className="font-bold text-navy-900 uppercase tracking-wider text-[11px]">
-              Contact &amp; Service Area
+              {t.footer.contactHeading}
             </h4>
             <p className="font-semibold text-navy-900">{businessInfo.brandName}</p>
             <p>{lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}</p>
             <p>
-              Phone:{' '}
+              {t.footer.phonePrefix}{' '}
               <a
                 href={businessInfo.phoneHref}
                 className="font-semibold text-navy-900 hover:text-brand-600"
@@ -89,16 +90,19 @@ export default function Footer({ t, lang }) {
               <span className="text-slate-500">({businessInfo.phoneLocal})</span>
             </p>
             <p>
-              Email:{' '}
+              {t.footer.emailPrefix}{' '}
               <a
-                href={buildDirectEmailHref('Inquiry — DharmAakar Build & Interiors', 'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about furniture or interior work.')}
+                href={buildDirectEmailHref(
+                  'Inquiry — DharmAakar Build & Interiors',
+                  'Hello DharmAakar Build & Interiors Team,\n\nI would like to inquire about furniture or interior work.'
+                )}
                 className="font-medium text-navy-900 hover:text-brand-600"
               >
                 {businessInfo.email}
               </a>
             </p>
             <p className="text-slate-500 pt-1">
-              <strong className="text-navy-900">Payments:</strong>{' '}
+              <strong className="text-navy-900">{t.footer.paymentsPrefix}</strong>{' '}
               {lang === 'gu' ? businessInfo.paymentMethodsGu : businessInfo.paymentMethodsEn}
             </p>
           </div>
@@ -113,7 +117,7 @@ export default function Footer({ t, lang }) {
             onClick={scrollToTop}
             className="inline-flex items-center gap-1 text-navy-900 font-semibold hover:text-brand-600 transition-colors"
           >
-            <span>Top</span>
+            <span>{t.footer.topBtn}</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

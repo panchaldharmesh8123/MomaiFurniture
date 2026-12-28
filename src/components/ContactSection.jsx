@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Clock, ExternalLink, Instagram, Facebook, CreditCard } from 'lucide-react';
 import Reveal from './Reveal';
 import { businessInfo } from '../data/turnkeyData';
@@ -8,10 +8,23 @@ export default function ContactSection({ t, lang }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    homeType: '2 BHK Home (Full or Partial)',
-    tier: 'Labour Only (Client Provides Material)',
+    homeType: t.contact.homeTypes[0],
+    tier: t.contact.workModels[0],
     notes: '',
   });
+
+  // Sync select defaults cleanly when user switches EN <-> GU
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      homeType: t.contact.homeTypes.includes(prev.homeType)
+        ? prev.homeType
+        : t.contact.homeTypes[0],
+      tier: t.contact.workModels.includes(prev.tier)
+        ? prev.tier
+        : t.contact.workModels[0],
+    }));
+  }, [lang, t]);
 
   const buildInquiryBody = () => {
     return (
@@ -67,14 +80,16 @@ export default function ContactSection({ t, lang }) {
                   {businessInfo.founder}
                 </h3>
                 <p className="text-xs font-medium text-slate-500 mb-6">
-                  {businessInfo.experience} • {businessInfo.teamSize}
+                  {lang === 'gu'
+                    ? '૨૦૦૧ થી • ૨૫+ વર્ષ • ૧૦+ કુશળ કારીગરોની ટીમ'
+                    : `${businessInfo.experience} • ${businessInfo.teamSize}`}
                 </p>
 
                 <div className="space-y-4 text-xs sm:text-sm">
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div>
-                      <span className="text-slate-500 text-xs block">Phone / WhatsApp</span>
+                      <span className="text-slate-500 text-xs block">{t.contact.phoneLabelShort}</span>
                       <a
                         href={businessInfo.phoneHref}
                         className="font-bold text-navy-900 hover:text-brand-600 transition-colors"
@@ -90,7 +105,7 @@ export default function ContactSection({ t, lang }) {
                   <div className="flex items-start gap-3">
                     <Mail className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div className="min-w-0">
-                      <span className="text-slate-500 text-xs block">Email</span>
+                      <span className="text-slate-500 text-xs block">{t.contact.emailLabelShort}</span>
                       <a
                         href={emailUrl}
                         className="font-semibold text-navy-900 hover:text-brand-600 transition-colors break-all"
@@ -103,7 +118,7 @@ export default function ContactSection({ t, lang }) {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div>
-                      <span className="text-slate-500 text-xs block">Service Area (Home Service Only)</span>
+                      <span className="text-slate-500 text-xs block">{t.contact.serviceAreaLabel}</span>
                       <span className="text-navy-900 font-medium block">
                         {lang === 'gu' ? businessInfo.addressGu : businessInfo.addressEn}
                       </span>
@@ -113,7 +128,7 @@ export default function ContactSection({ t, lang }) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline mt-1"
                       >
-                        <span>View Google Business Profile</span>
+                        <span>{t.contact.viewGbpBtn}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
@@ -122,7 +137,7 @@ export default function ContactSection({ t, lang }) {
                   <div className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div>
-                      <span className="text-slate-500 text-xs block">Working Hours</span>
+                      <span className="text-slate-500 text-xs block">{t.contact.hoursLabel}</span>
                       <span className="text-navy-900 font-medium">
                         {lang === 'gu' ? businessInfo.hoursGu : businessInfo.hoursEn}
                       </span>
@@ -132,7 +147,7 @@ export default function ContactSection({ t, lang }) {
                   <div className="flex items-start gap-3">
                     <CreditCard className="w-4 h-4 text-brand-500 shrink-0 mt-1" />
                     <div>
-                      <span className="text-slate-500 text-xs block">Payment Methods</span>
+                      <span className="text-slate-500 text-xs block">{t.contact.paymentLabel}</span>
                       <span className="text-navy-900 font-medium">
                         {lang === 'gu' ? businessInfo.paymentMethodsGu : businessInfo.paymentMethodsEn}
                       </span>
@@ -187,78 +202,97 @@ export default function ContactSection({ t, lang }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold text-navy-900 mb-1.5"
+                    >
                       {t.contact.nameLabel}
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Rajesh Patel"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder={t.contact.namePlaceholder}
+                      className="w-full h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-semibold text-navy-900 mb-1.5"
+                    >
                       {t.contact.phoneLabel}
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="e.g. 98796 61139"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      placeholder={t.contact.phonePlaceholder}
+                      className="w-full h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                    <label
+                      htmlFor="contact-home-type"
+                      className="block text-xs font-semibold text-navy-900 mb-1.5"
+                    >
                       {t.contact.homeTypeLabel}
                     </label>
                     <select
+                      id="contact-home-type"
                       value={formData.homeType}
                       onChange={(e) => setFormData({ ...formData, homeType: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      className="w-full h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
                     >
-                      <option>2 BHK Home (Full or Partial)</option>
-                      <option>3 BHK Home (Full or Partial)</option>
-                      <option>1 BHK / Studio</option>
-                      <option>Bungalow / Villa</option>
-                      <option>Single Room / Kitchen / Wardrobe Only</option>
-                      <option>Office / Showroom</option>
+                      {t.contact.homeTypes.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                    <label
+                      htmlFor="contact-work-model"
+                      className="block text-xs font-semibold text-navy-900 mb-1.5"
+                    >
                       {t.contact.tierLabel}
                     </label>
                     <select
+                      id="contact-work-model"
                       value={formData.tier}
                       onChange={(e) => setFormData({ ...formData, tier: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
+                      className="w-full h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400"
                     >
-                      <option>Labour Only (Client Provides Material)</option>
-                      <option>With Material — Low Material Estimate</option>
-                      <option>With Material — High Material Estimate</option>
-                      <option>With Material — Premium Material Estimate</option>
-                      <option>Need Both Labour &amp; Material Estimate</option>
+                      {t.contact.workModels.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+                  <label
+                    htmlFor="contact-notes"
+                    className="block text-xs font-semibold text-navy-900 mb-1.5"
+                  >
                     {t.contact.notesLabel}
                   </label>
                   <textarea
+                    id="contact-notes"
                     rows="3"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="Area in Ahmedabad, possession date, rooms & trades needed..."
+                    placeholder={t.contact.notesPlaceholder}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
                   />
                 </div>

@@ -9,28 +9,48 @@ export default function Navbar({ lang, setLang, t }) {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const onScroll = () => {
+    const updateActive = () => {
       setIsScrolled(window.scrollY > 18);
+
+      if (window.scrollY < 100) {
+        setActiveSection('home');
+        return;
+      }
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
       const ids = ['home', 'services', 'pricing', 'projects', 'reviews', 'contact'];
+      let current = 'home';
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom >= 160) {
-            setActiveSection(id);
-            break;
+          if (rect.top <= 160) {
+            current = id;
           }
         }
       }
+      setActiveSection(current);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('hashchange', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('hashchange', updateActive);
+    };
   }, []);
 
   const navLinks = [
     { id: 'services', href: '#services', label: t.nav.services },
-    { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'pricing', href: '#pricing', label: t.nav.pricing },
+    { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'reviews', href: '#reviews', label: t.nav.reviews },
     { id: 'contact', href: '#contact', label: t.nav.contact },
   ];
@@ -105,12 +125,12 @@ export default function Navbar({ lang, setLang, t }) {
           </a>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile & Tablet Controls */}
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'gu' : 'en')}
-            className="px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px] font-bold text-navy-900"
+            className="md:hidden px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-[11px] font-bold text-navy-900"
           >
             {lang === 'en' ? 'GU' : 'EN'}
           </button>
@@ -125,9 +145,9 @@ export default function Navbar({ lang, setLang, t }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-1.5 shadow-soft-lg animate-modal-in">
+        <div className="lg:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-1.5 shadow-soft-lg animate-modal-in">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -138,7 +158,7 @@ export default function Navbar({ lang, setLang, t }) {
               {link.label}
             </a>
           ))}
-          <div className="pt-3 grid grid-cols-2 gap-2.5 border-t border-stone-100">
+          <div className="pt-3 grid grid-cols-2 md:hidden gap-2.5 border-t border-stone-100">
             <a
               href={businessInfo.phoneHref}
               className="py-2.5 rounded-xl border border-stone-200 text-navy-900 text-xs font-semibold flex items-center justify-center gap-1.5"

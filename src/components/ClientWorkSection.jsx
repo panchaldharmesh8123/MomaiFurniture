@@ -65,11 +65,17 @@ export default function ClientWorkSection({ t, lang }) {
     );
   };
 
+  // Use a balanced 2-column centered layout when 2 clients exist, and 3-column for 3+
+  const gridColsClass =
+    clientWorkGalleries.length === 2
+      ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+
   return (
     <section id="projects" className="py-14 sm:py-20 bg-[#FAF8F5] border-t border-stone-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="max-w-2xl mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-500 block mb-2">
               {t.clientWork.eyebrow}
             </span>
@@ -83,52 +89,75 @@ export default function ClientWorkSection({ t, lang }) {
         </Reveal>
 
         {/* Compact Clickable Client Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {clientWorkGalleries.map((client, idx) => (
-            <Reveal key={client.id} delay={idx * 70}>
-              <button
-                type="button"
-                onClick={() => openClientPopup(client)}
-                className="w-full h-full text-left bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
-              >
-                {/* Compact Cover Thumbnail */}
-                <div className="relative aspect-[16/10] w-full bg-stone-100 overflow-hidden">
-                  <img
-                    src={client.coverImage || client.photos[0]?.url}
-                    alt={`${client.clientName} site work`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
-                    <Camera className="w-3.5 h-3.5 text-brand-600" />
-                    <span>
-                      {client.photos.length} {t.clientWork.photosLabel}
-                    </span>
-                  </span>
-                </div>
+        <div className={`grid ${gridColsClass}`}>
+          {clientWorkGalleries.map((client, idx) => {
+            const hasReview = Boolean(client.reviewEn || client.reviewGu);
+            const displayLocation =
+              lang === 'gu' && client.locationGu ? client.locationGu : client.location;
 
-                {/* Compact Client Name & Action Row */}
-                <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-navy-900 group-hover:text-brand-600 transition-colors">
-                      {client.clientName}
-                    </h3>
-                    {client.location && (
-                      <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                        <MapPin className="w-3.5 h-3.5 text-brand-500 shrink-0" />
-                        <span>{client.location}</span>
-                      </p>
-                    )}
+            return (
+              <Reveal key={client.id} delay={idx * 70}>
+                <button
+                  type="button"
+                  onClick={() => openClientPopup(client)}
+                  className="w-full h-full text-left bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+                >
+                  {/* Compact Cover Thumbnail */}
+                  <div className="relative aspect-[16/10] w-full bg-stone-100 overflow-hidden">
+                    <img
+                      src={client.coverImage || client.photos[0]?.url}
+                      alt={`${client.clientName} site work`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm text-navy-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+                      <Camera className="w-3.5 h-3.5 text-brand-600" />
+                      <span>
+                        {client.photos.length} {t.clientWork.photosLabel}
+                      </span>
+                    </span>
                   </div>
 
-                  <span className="inline-flex items-center justify-center gap-1 text-xs font-bold text-brand-600 group-hover:text-brand-700 shrink-0 self-start sm:self-auto bg-brand-50 px-3 py-1.5 rounded-full border border-brand-200/70">
-                    <span>{t.clientWork.viewPhotosBtn}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
-                </div>
-              </button>
-            </Reveal>
-          ))}
+                  {/* Clean Stacked Client Name + Bottom CTA Row (No cramped 3-line wrapping) */}
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+                    <div>
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-navy-900 group-hover:text-brand-600 transition-colors leading-snug">
+                        {client.clientName}
+                      </h3>
+                      {displayLocation && (
+                        <p className="text-xs text-slate-500 flex items-center gap-1 mt-1">
+                          <MapPin className="w-3.5 h-3.5 text-brand-500 shrink-0" />
+                          <span>{displayLocation}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                      {hasReview && client.rating ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-navy-900">
+                          <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                          <span>{client.rating}</span>
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-500 font-medium">
+                          {client.photos.length} {t.clientWork.photosLabel}
+                        </span>
+                      )}
+
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-200/70">
+                        <span>
+                          {hasReview
+                            ? t.clientWork.viewPhotosReviewBtn
+                            : t.clientWork.viewPhotosBtn}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 
@@ -149,10 +178,12 @@ export default function ClientWorkSection({ t, lang }) {
             <div className="px-5 sm:px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4 bg-[#FAF8F5]">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                  {selectedClient.location && (
+                  {(selectedClient.location || selectedClient.locationGu) && (
                     <span className="text-xs text-slate-500 flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-brand-500" />
-                      {selectedClient.location}
+                      {lang === 'gu' && selectedClient.locationGu
+                        ? selectedClient.locationGu
+                        : selectedClient.location}
                     </span>
                   )}
                   <span className="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200/70">
@@ -187,7 +218,8 @@ export default function ClientWorkSection({ t, lang }) {
                       onClick={() => setActivePhotoIndex(null)}
                       className="text-xs font-semibold text-brand-600 hover:underline"
                     >
-                      ← Back to all {selectedClient.photos.length} photos
+                      {t.clientWork.backToAllPrefix} {selectedClient.photos.length}{' '}
+                      {t.clientWork.photosWord}
                     </button>
                   )}
                 </div>

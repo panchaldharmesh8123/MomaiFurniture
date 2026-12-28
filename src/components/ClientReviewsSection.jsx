@@ -34,7 +34,7 @@ export default function ClientReviewsSection({ t }) {
                 aria-label={isPaused ? 'Resume auto slide' : 'Pause auto slide'}
               >
                 {isPaused ? <Play className="w-3.5 h-3.5 text-brand-600" /> : <Pause className="w-3.5 h-3.5 text-brand-600" />}
-                <span>{isPaused ? 'Play' : 'Pause'}</span>
+                <span>{isPaused ? t.starReviews.playLabel : t.starReviews.pauseLabel}</span>
               </button>
 
               <a
@@ -55,7 +55,7 @@ export default function ClientReviewsSection({ t }) {
                       ))}
                     </div>
                     <span className="text-slate-400 font-normal">
-                      ({businessInfo.googleReviewCount} Reviews)
+                      ({businessInfo.googleReviewCount} {t.starReviews.reviewsWord})
                     </span>
                   </div>
                   <span className="text-[11px] text-slate-500 flex items-center gap-1">
@@ -108,7 +108,7 @@ export default function ClientReviewsSection({ t }) {
                         <span className="w-3.5 h-3.5 rounded-full bg-blue-50 text-blue-600 font-bold text-[9px] flex items-center justify-center">
                           G
                         </span>
-                        <span>{rev.source}</span>
+                        <span>{t.starReviews.googleSource}</span>
                       </div>
                     </div>
                   </div>

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Fast, responsive scroll-triggered reveal with pre-viewport margin so fast scrolling never lags.
+ * Responsive scroll-triggered reveal with fallback checks on mount, scroll, and hash navigation
+ * so elements below navbar anchor targets never stay stuck at opacity: 0.
  */
 export default function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null);
@@ -9,23 +10,48 @@ export default function Reveal({ children, delay = 0, className = '' }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
+
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 280) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || checkVisible()) {
           setVisible(true);
-          observer.unobserve(el);
+          observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
+      { threshold: 0, rootMargin: '260px 0px 260px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const onScrollOrHash = () => {
+      if (checkVisible()) {
+        observer.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrHash, { passive: true });
+    window.addEventListener('hashchange', onScrollOrHash);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollOrHash);
+      window.removeEventListener('hashchange', onScrollOrHash);
+    };
   }, []);
 
-  const cappedDelay = Math.min(delay, 160);
+  const cappedDelay = Math.min(delay, 120);
 
   return (
     <div

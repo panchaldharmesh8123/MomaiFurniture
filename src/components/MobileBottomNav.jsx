@@ -4,6 +4,7 @@ import { businessInfo } from '../data/turnkeyData';
 
 export default function MobileBottomNav({ t }) {
   const [hasNetlifyBadge, setHasNetlifyBadge] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const checkBadge = () => {
@@ -21,6 +22,30 @@ export default function MobileBottomNav({ t }) {
     };
   }, []);
 
+  useEffect(() => {
+    const updateActive = () => {
+      if (window.scrollY < 100) {
+        setActiveSection('home');
+        return;
+      }
+      const ids = ['home', 'services', 'pricing', 'projects', 'reviews', 'contact'];
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 180) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    return () => window.removeEventListener('scroll', updateActive);
+  }, []);
+
   const whatsappUrl = `https://wa.me/${businessInfo.phoneRaw}?text=${encodeURIComponent(
     'Hello Hasmukhbhai (DharmAakar Build & Interiors), I would like to inquire about furniture or interior work.'
   )}`;
@@ -36,26 +61,38 @@ export default function MobileBottomNav({ t }) {
       <div className="grid grid-cols-5 gap-1 text-center">
         <a
           href="#services"
-          className="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-navy-900"
+          className={`flex flex-col items-center justify-center py-1 transition-colors ${
+            activeSection === 'services'
+              ? 'text-brand-600 font-semibold'
+              : 'text-slate-600 hover:text-navy-900 font-medium'
+          }`}
         >
           <Layers className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium">{t.nav.services}</span>
-        </a>
-
-        <a
-          href="#projects"
-          className="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-navy-900"
-        >
-          <FolderKanban className="w-4 h-4" />
-          <span className="text-[10px] mt-0.5 font-medium">{t.nav.projects}</span>
+          <span className="text-[10px] mt-0.5">{t.nav.services}</span>
         </a>
 
         <a
           href="#pricing"
-          className="flex flex-col items-center justify-center py-1 text-brand-600 font-semibold"
+          className={`flex flex-col items-center justify-center py-1 transition-colors ${
+            activeSection === 'pricing'
+              ? 'text-brand-600 font-semibold'
+              : 'text-slate-600 hover:text-navy-900 font-medium'
+          }`}
         >
           <BadgeIndianRupee className="w-4 h-4" />
           <span className="text-[10px] mt-0.5">{t.nav.pricing}</span>
+        </a>
+
+        <a
+          href="#projects"
+          className={`flex flex-col items-center justify-center py-1 transition-colors ${
+            activeSection === 'projects'
+              ? 'text-brand-600 font-semibold'
+              : 'text-slate-600 hover:text-navy-900 font-medium'
+          }`}
+        >
+          <FolderKanban className="w-4 h-4" />
+          <span className="text-[10px] mt-0.5">{t.nav.projects}</span>
         </a>
 
         <a

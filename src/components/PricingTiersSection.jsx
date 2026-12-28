@@ -17,7 +17,7 @@ import {
 import Reveal from './Reveal';
 import {
   itemWiseRateComparison,
-  materialGradeLegend,
+  materialGradesByCategory,
   rateCategories,
   businessInfo,
 } from '../data/turnkeyData';
@@ -101,6 +101,10 @@ export default function PricingTiersSection({ t, lang }) {
               row.matchCategories.some((m) => selectedCategory.categories.includes(m)))
         )
       : [];
+
+  const activeGrades =
+    (selectedCategory && materialGradesByCategory[selectedCategory.id]) ||
+    materialGradesByCategory.furniture;
 
   const isShowingLabour =
     selectedCategory &&
@@ -299,9 +303,9 @@ export default function PricingTiersSection({ t, lang }) {
             <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
               {!isShowingLabour ? (
                 <>
-                  {/* Material Grade Guide Pills */}
+                  {/* Trade-Specific Material Grade Guide Pills */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    {materialGradeLegend.map((grade) => (
+                    {activeGrades.map((grade) => (
                       <div
                         key={grade.id}
                         className={`p-3 rounded-2xl border text-left ${
@@ -332,7 +336,9 @@ export default function PricingTiersSection({ t, lang }) {
                             <h4 className="text-sm font-bold text-navy-900 leading-snug">
                               {lang === 'gu' ? row.workGu : row.workEn}
                             </h4>
-                            <span className="text-[11px] text-slate-500">Unit: {row.unit}</span>
+                            <span className="text-[11px] text-slate-500">
+                              {t.pricing.unitLabel} {row.unit}
+                            </span>
                           </div>
                           <a
                             href={createMaterialItemWhatsApp(row)}
@@ -341,21 +347,21 @@ export default function PricingTiersSection({ t, lang }) {
                             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-semibold shrink-0 transition-colors"
                           >
                             <MessageCircle className="w-3.5 h-3.5" />
-                            <span>Ask</span>
+                            <span>{t.pricing.askBtn}</span>
                           </a>
                         </div>
 
                         <div className="grid grid-cols-3 gap-2 pt-2 border-t border-stone-100 text-[11px]">
                           <div className="bg-[#FAF8F5] p-2 rounded-xl">
-                            <span className="text-slate-500 block">Low</span>
+                            <span className="text-slate-500 block">{t.pricing.gradeLowLabel}</span>
                             <span className="font-semibold text-navy-900">{row.low}</span>
                           </div>
                           <div className="bg-brand-50/70 p-2 rounded-xl border border-brand-200/60">
-                            <span className="text-brand-700 block font-medium">High</span>
+                            <span className="text-brand-700 block font-medium">{t.pricing.gradeHighLabel}</span>
                             <span className="font-bold text-brand-800">{row.high}</span>
                           </div>
                           <div className="bg-[#FAF8F5] p-2 rounded-xl">
-                            <span className="text-slate-500 block">Premium</span>
+                            <span className="text-slate-500 block">{t.pricing.gradePremiumLabel}</span>
                             <span className="font-bold text-navy-900">{row.premium}</span>
                           </div>
                         </div>
@@ -368,12 +374,12 @@ export default function PricingTiersSection({ t, lang }) {
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-white border-b border-stone-200 text-xs uppercase tracking-wider text-slate-500">
-                          <th className="py-3.5 px-4 font-bold text-navy-900">Work Item</th>
-                          <th className="py-3.5 px-3 font-semibold">Unit</th>
-                          <th className="py-3.5 px-3 font-semibold text-slate-700">Low (Est.)</th>
-                          <th className="py-3.5 px-3 font-bold text-brand-700 bg-brand-50/50">High (Est.)</th>
-                          <th className="py-3.5 px-3 font-bold text-navy-900">Premium (Est.)</th>
-                          <th className="py-3.5 px-4 font-semibold text-right">Ask</th>
+                          <th className="py-3.5 px-4 font-bold text-navy-900">{t.pricing.colWorkItem}</th>
+                          <th className="py-3.5 px-3 font-semibold">{t.pricing.colUnit}</th>
+                          <th className="py-3.5 px-3 font-semibold text-slate-700">{t.pricing.colLow}</th>
+                          <th className="py-3.5 px-3 font-bold text-brand-700 bg-brand-50/50">{t.pricing.colHigh}</th>
+                          <th className="py-3.5 px-3 font-bold text-navy-900">{t.pricing.colPremium}</th>
+                          <th className="py-3.5 px-4 font-semibold text-right">{t.pricing.colAsk}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-stone-200/70 text-xs sm:text-sm bg-white">
@@ -394,7 +400,7 @@ export default function PricingTiersSection({ t, lang }) {
                                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-semibold transition-colors"
                               >
                                 <MessageCircle className="w-3 h-3" />
-                                <span>Ask</span>
+                                <span>{t.pricing.askBtn}</span>
                               </a>
                             </td>
                           </tr>
@@ -451,7 +457,7 @@ export default function PricingTiersSection({ t, lang }) {
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-semibold transition-colors"
                             >
                               <MessageCircle className="w-3 h-3" />
-                              <span>Ask</span>
+                              <span>{t.pricing.askBtn}</span>
                             </a>
                           </div>
                         </div>
@@ -464,9 +470,9 @@ export default function PricingTiersSection({ t, lang }) {
                         <thead>
                           <tr className="bg-stone-100/80 border-b border-stone-200 text-xs uppercase tracking-wider text-slate-600">
                             <th className="py-3 px-4 font-bold text-navy-900 w-12">#</th>
-                            <th className="py-3 px-4 font-bold text-navy-900">Item Description / વિગત</th>
-                            <th className="py-3 px-4 font-bold text-brand-700">Labour Rate / દર</th>
-                            <th className="py-3 px-4 font-semibold text-right">Inquire</th>
+                            <th className="py-3 px-4 font-bold text-navy-900">{t.pricing.colDesc}</th>
+                            <th className="py-3 px-4 font-bold text-brand-700">{t.pricing.colLabourRate}</th>
+                            <th className="py-3 px-4 font-semibold text-right">{t.pricing.colInquire}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-stone-200/70 text-xs sm:text-sm bg-white">
@@ -476,8 +482,8 @@ export default function PricingTiersSection({ t, lang }) {
                               <td className="py-2.5 px-4">
                                 <span className="font-semibold text-navy-900">
                                   {lang === 'gu' ? item.itemGu : item.itemEn}
-                                </span>
-                                <span className="text-slate-400 text-xs ml-2">
+                                </span>{' '}
+                                <span className="text-slate-400 text-xs ml-1">
                                   ({lang === 'gu' ? item.itemEn : item.itemGu})
                                 </span>
                               </td>
@@ -492,7 +498,7 @@ export default function PricingTiersSection({ t, lang }) {
                                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-semibold transition-colors"
                                 >
                                   <MessageCircle className="w-3 h-3" />
-                                  <span>Ask</span>
+                                  <span>{t.pricing.askBtn}</span>
                                 </a>
                               </td>
                             </tr>

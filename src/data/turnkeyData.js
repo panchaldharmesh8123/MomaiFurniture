@@ -60,6 +60,7 @@ export const turnkeyServices = [
     descGu:
       "સાઇટ પર જ મોડ્યુલર કિચન, સ્લાઇડિંગ કબાટ, હાઇડ્રોલિક બેડ, સાગવાન મંદિર, ટીવી યુનિટ અને સોફાનું ફિટિંગ.",
     highlights: ["Modular Kitchens", "Wardrobes & Beds", "Mandir & TV Units"],
+    highlightsGu: ["મોડ્યુલર કિચન", "વોર્ડરોબ & બેડ", "મંદિર & TV યુનિટ"],
   },
   {
     id: "ceiling",
@@ -71,6 +72,7 @@ export const turnkeyServices = [
     descGu:
       "જીપ્સમ અને POP સીલિંગ ડિઝાઇન, કોવ લાઇટિંગ ગ્રુવ્સ, સ્પોટલાઇટ કટિંગ અને PVC/વુડન સીલિંગ.",
     highlights: ["Gypsum & POP", "Cove Recesses", "PVC Ceiling"],
+    highlightsGu: ["જીપ્સમ & POP", "કોવ લાઇટિંગ", "PVC સીલિંગ"],
   },
   {
     id: "electrical",
@@ -82,6 +84,7 @@ export const turnkeyServices = [
     descGu:
       "કન્સીલ્ડ કોપર વાયરિંગ, મોડ્યુલર સ્વિચબોર્ડ, પ્રોફાઇલ LED, COB સ્પોટલાઇટ્સ અને AC/કિચન લોડ પ્લાનિંગ.",
     highlights: ["Concealed Wiring", "Profile LEDs", "Modular Switches"],
+    highlightsGu: ["કન્સીલ્ડ વાયરિંગ", "પ્રોફાઇલ LED", "મોડ્યુલર સ્વિચ"],
   },
   {
     id: "plumbing",
@@ -93,6 +96,7 @@ export const turnkeyServices = [
     descGu:
       "કન્સીલ્ડ CPVC/UPVC પાઇપલાઇન, કિચન સિંક & RO લાઇન, બાથરૂમ ડાયવર્ટર અને વેનિટી ફિટિંગ.",
     highlights: ["CPVC / UPVC Lines", "Kitchen & Bath", "Vanity Connections"],
+    highlightsGu: ["CPVC / UPVC લાઇન", "કિચન & બાથરૂમ", "વેનિટી ફિટિંગ"],
   },
   {
     id: "aluminium",
@@ -104,43 +108,141 @@ export const turnkeyServices = [
     descGu:
       "ડોમલ/હેવી સેક્શન સ્લાઇડિંગ વિન્ડો, પ્રોફાઇલ ગ્લાસ શટર, વોટરપ્રૂફ PVC પેનલ અને કેબિનેટ વર્ક.",
     highlights: ["Domal Sliding", "Profile Glass", "Waterproof PVC"],
+    highlightsGu: ["ડોમલ સ્લાઇડિંગ", "પ્રોફાઇલ ગ્લાસ", "વોટરપ્રૂફ PVC"],
   },
   {
     id: "design",
     iconName: "Compass",
-    titleEn: "2D / 3D Interior Design",
-    titleGu: "2D / 3D ઇન્ટિરિયર ડિઝાઇન",
+    titleEn: "AI Floor-Plan & 2D/3D Design",
+    titleGu: "AI ફ્લોર-પ્લાન & 2D/3D ડિઝાઇન",
     descEn:
-      "Practical space planning, 2D/3D design views before work starts, smart cost-saving material advice, and single-point site supervision.",
+      "Send your 2D floor plan and preview prompt-crafted AI 3D interior concepts before work starts, paired with smart cost-saving execution.",
     descGu:
-      "કામ શરૂ કરતા પહેલા 2D/3D ડિઝાઇન વ્યૂ, બજેટ મુજબ મટીરીયલ સલાહ અને સંપૂર્ણ સાઇટ સુપરવિઝન.",
-    highlights: ["3D Visualization", "Working Drawings", "Smart Budgeting"],
+      "તમારો 2D ફ્લોર પ્લાન મોકલો અને કામ શરૂ કરતા પહેલા AI દ્વારા 3D રૂમ ડિઝાઇન જુઓ, સાથે બજેટ મુજબ સાચી સલાહ.",
+    highlights: ["Floor-Plan to AI 3D", "Working Drawings", "Smart Budgeting"],
+    highlightsGu: ["ફ્લોર-પ્લાન થી AI 3D", "વર્કિંગ ડ્રોઇંગ", "બજેટ પ્લાનિંગ"],
   },
 ];
 
-export const materialGradeLegend = [
-  {
-    id: "low",
-    titleEn: "Low Material (Budget)",
-    titleGu: "લો મટીરીયલ (બજેટ)",
-    specEn: "IS 303 Commercial Ply • 0.8mm Laminate • Standard ISI Hardware",
-    specGu: "IS 303 કોમર્શિયલ પ્લાય • 0.8mm લેમિનેટ • સ્ટાન્ડર્ડ ISI હાર્ડવેર",
-  },
-  {
-    id: "high",
-    titleEn: "High Material (Standard-Good)",
-    titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
-    specEn: "BWP 710 Marine Ply • 1.0mm Acrylic/Laminate • Hettich / Ebco Soft-Close",
-    specGu: "BWP 710 મરીન પ્લાય • 1.0mm એક્રેલિક/લેમિનેટ • Hettich / Ebco સોફ્ટ-ક્લોઝ",
-  },
-  {
-    id: "premium",
-    titleEn: "Premium Material (Luxury)",
-    titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
-    specEn: "Century / Greenply BWP • Teak Veneer & PU Polish • Blum Hardware",
-    specGu: "Century / Greenply BWP • સાગ વિનિયર & PU પોલીશ • Blum હાર્ડવેર",
-  },
-];
+export const materialGradesByCategory = {
+  furniture: [
+    {
+      id: "low",
+      titleEn: "Low Material (Budget)",
+      titleGu: "લો મટીરીયલ (બજેટ)",
+      specEn: "IS 303 Commercial Ply • 0.8mm Laminate • Standard ISI Hardware",
+      specGu: "IS 303 કોમર્શિયલ પ્લાય • 0.8mm લેમિનેટ • સ્ટાન્ડર્ડ ISI હાર્ડવેર",
+    },
+    {
+      id: "high",
+      titleEn: "High Material (Standard-Good)",
+      titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
+      specEn: "BWP 710 Marine Ply • 1.0mm Acrylic/Laminate • Hettich / Ebco Soft-Close",
+      specGu: "BWP 710 મરીન પ્લાય • 1.0mm એક્રેલિક/લેમિનેટ • Hettich / Ebco સોફ્ટ-ક્લોઝ",
+    },
+    {
+      id: "premium",
+      titleEn: "Premium Material (Luxury)",
+      titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
+      specEn: "Century / Greenply BWP • Teak Veneer & PU Polish • Blum Hardware",
+      specGu: "Century / Greenply BWP • સાગ વિનિયર & PU પોલીશ • Blum હાર્ડવેર",
+    },
+  ],
+  ceiling: [
+    {
+      id: "low",
+      titleEn: "Low Material (Budget)",
+      titleGu: "લો મટીરીયલ (બજેટ)",
+      specEn: "Standard Gypsum Board / Local PVC Sheet • Standard GI Channel Frame",
+      specGu: "સ્ટાન્ડર્ડ જીપ્સમ બોર્ડ / લોકલ PVC શીટ • સ્ટાન્ડર્ડ GI ચેનલ ફ્રેમ",
+    },
+    {
+      id: "high",
+      titleEn: "High Material (Standard-Good)",
+      titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
+      specEn: "Saint-Gobain Gyproc Board • Heavy 0.55mm GI Framing • Cove LED Grooves",
+      specGu: "Saint-Gobain Gyproc બોર્ડ • હેવી GI ફ્રેમિંગ • કોવ LED ગ્રુવ",
+    },
+    {
+      id: "premium",
+      titleEn: "Premium Material (Luxury)",
+      titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
+      specEn: "Moisture-Resistant Gyproc • Wooden/PVC Louvers • Magnetic Track Profiles",
+      specGu: "વોટરપ્રૂફ Gyproc • વુડન/PVC લુવર્સ • મેગ્નેટિક ટ્રેક પ્રોફાઇલ",
+    },
+  ],
+  electrical: [
+    {
+      id: "low",
+      titleEn: "Low Material (Budget)",
+      titleGu: "લો મટીરીયલ (બજેટ)",
+      specEn: "ISI FR Copper Wire • Standard Modular Plates • Basic LED Bulbs",
+      specGu: "ISI FR કોપર વાયર • સ્ટાન્ડર્ડ મોડ્યુલર સ્વિચ • બેઝિક LED",
+    },
+    {
+      id: "high",
+      titleEn: "High Material (Standard-Good)",
+      titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
+      specEn: "Polycab / Finolex FRLS Wire • Anchor Roma / Schneider • Warm COB Lights",
+      specGu: "Polycab / Finolex FRLS વાયર • Anchor / Schneider • વોર્મ COB લાઇટ્સ",
+    },
+    {
+      id: "premium",
+      titleEn: "Premium Material (Luxury)",
+      titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
+      specEn: "Havells / Polycab Zero-Halogen • Legrand / Schneider Premium • Profile LEDs",
+      specGu: "Havells / Polycab વાયર • Legrand પ્રીમિયમ સ્વિચ • પ્રોફાઇલ & ડિમર LED",
+    },
+  ],
+  plumbing: [
+    {
+      id: "low",
+      titleEn: "Low Material (Budget)",
+      titleGu: "લો મટીરીયલ (બજેટ)",
+      specEn: "Standard CPVC / UPVC Pipes • Basic Brass Taps & Flush Cistern",
+      specGu: "સ્ટાન્ડર્ડ CPVC / UPVC પાઇપ • બેઝિક નળ & ફ્લશ ફિટિંગ",
+    },
+    {
+      id: "high",
+      titleEn: "High Material (Standard-Good)",
+      titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
+      specEn: "Astral / Finolex CPVC • Hindware / Cera Mixer, Concealed Tank & Basin",
+      specGu: "Astral / Finolex CPVC • Hindware / Cera મિક્સર & કન્સીલ્ડ ટાંકી",
+    },
+    {
+      id: "premium",
+      titleEn: "Premium Material (Luxury)",
+      titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
+      specEn: "Astral Pro Pressure Tested • Jaquar / Kohler Concealed Diverters & Vanity",
+      specGu: "Astral Pro પ્રેશર-ટેસ્ટેડ • Jaquar / Kohler કન્સીલ્ડ ડાયવર્ટર & વેનિટી",
+    },
+  ],
+  aluminium: [
+    {
+      id: "low",
+      titleEn: "Low Material (Budget)",
+      titleGu: "લો મટીરીયલ (બજેટ)",
+      specEn: "Standard Powder-Coated Section • 4mm Clear Glass • Standard Rollers",
+      specGu: "સ્ટાન્ડર્ડ પાવડર-કોટેડ સેક્શન • 4mm પ્લેન ગ્લાસ • બેઝિક રોલર્સ",
+    },
+    {
+      id: "high",
+      titleEn: "High Material (Standard-Good)",
+      titleGu: "હાઈ મટીરીયલ (સ્ટાન્ડર્ડ-ગુડ)",
+      specEn: "Jindal / Domal Heavy Section • 5mm Toughened Glass • Smooth SS Tracks",
+      specGu: "Jindal / Domal હેવી સેક્શન • 5mm ટફન ગ્લાસ • સ્મૂધ SS ટ્રેક",
+    },
+    {
+      id: "premium",
+      titleEn: "Premium Material (Luxury)",
+      titleGu: "પ્રીમિયમ મટીરીયલ (લક્ઝરી)",
+      specEn: "Domal Slim Acoustic Profile • Fluted / Tinted Toughened Glass • Soft-Close",
+      specGu: "Domal સ્લિમ એકોસ્ટિક પ્રોફાઇલ • ફ્લુટેડ/ટિન્ટેડ ગ્લાસ • સોફ્ટ-ક્લોઝ",
+    },
+  ],
+};
+
+export const materialGradeLegend = materialGradesByCategory.furniture;
 
 // Current Ahmedabad Item-Wise Estimated Rates (Material + Labour Included)
 export const itemWiseRateComparison = [
@@ -361,6 +463,7 @@ export const clientWorkGalleries = [
     id: "client-naresh-pritmani",
     clientName: "Naresh Pritmani",
     location: "Ahmedabad, Gujarat",
+    locationGu: "અમદાવાદ, ગુજરાત",
     rating: "5.0",
     coverImage: "/projects/naresh-pritmani/photo-14.jpg",
     reviewEn:
@@ -445,6 +548,8 @@ export const clientWorkGalleries = [
   {
     id: "client-adani-shantigram-bungalows",
     clientName: "Adani Shantigram Bungalows",
+    location: "Shantigram, Ahmedabad",
+    locationGu: "શાંતિગ્રામ, અમદાવાદ",
     coverImage: "/projects/adani-shantigram-bungalows/photo-01.jpg",
     photos: [
       {

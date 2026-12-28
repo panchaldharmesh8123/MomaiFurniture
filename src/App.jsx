@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TurnkeyServicesSection from './components/TurnkeyServicesSection';
+import AiFloorPlanSection from './components/AiFloorPlanSection';
 import PricingTiersSection from './components/PricingTiersSection';
 import ClientWorkSection from './components/ClientWorkSection';
 import ClientReviewsSection from './components/ClientReviewsSection';
@@ -22,6 +23,7 @@ export default function App() {
       <main className="flex-grow">
         <Hero t={t} lang={lang} />
         <TurnkeyServicesSection t={t} lang={lang} />
+        <AiFloorPlanSection t={t} lang={lang} />
         <PricingTiersSection t={t} lang={lang} />
         <ClientWorkSection t={t} lang={lang} />
         <ClientReviewsSection t={t} lang={lang} />

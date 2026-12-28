@@ -101,28 +101,32 @@ export default function Hero({ t, lang }) {
               <div className="relative aspect-[4/5] max-h-[500px] w-full rounded-2xl overflow-hidden bg-stone-100">
                 {heroSlides.map((slide, idx) => (
                   <div
-                    key={slide.image}
-                    className={`absolute inset-0 transition-all duration-1000 ease-out ${
+                    key={`${slide.image}-${idx}`}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-out ${
                       currentSlide === idx
-                        ? 'opacity-100 scale-100'
-                        : 'opacity-0 scale-105 pointer-events-none'
+                        ? 'opacity-100'
+                        : 'opacity-0 pointer-events-none'
                     }`}
                   >
                     <img
                       src={slide.image}
                       alt={lang === 'gu' ? slide.labelGu : slide.labelEn}
                       className="w-full h-full object-cover"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
                     />
                   </div>
                 ))}
 
+                {/* Subtle dark bottom scrim for readable overlay text */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950/65 via-navy-950/20 to-transparent" />
+
                 {/* Soft bottom-left architectural badge */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-                  <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl shadow-soft border border-white/80">
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3 pointer-events-none">
+                  <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-soft border border-white/80 min-w-0">
                     <span className="text-xs font-semibold text-navy-900 block">
                       {t.hero.floatingPill}
                     </span>
-                    <span className="text-[11px] text-slate-500 block">
+                    <span className="text-[11px] text-slate-600 block truncate">
                       {lang === 'gu'
                         ? heroSlides[currentSlide].labelGu
                         : heroSlides[currentSlide].labelEn}

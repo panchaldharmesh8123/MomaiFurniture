@@ -67,7 +67,7 @@ export default function TurnkeyServicesSection({ t, lang }) {
                   </div>
 
                   <div className="pt-4 mt-5 border-t border-stone-100 flex flex-wrap gap-1.5">
-                    {service.highlights.map((tag) => (
+                    {(lang === 'gu' && service.highlightsGu ? service.highlightsGu : service.highlights).map((tag) => (
                       <span
                         key={tag}
                         className="px-2.5 py-1 rounded-full bg-stone-50 border border-stone-200/70 text-[11px] font-medium text-slate-600"
